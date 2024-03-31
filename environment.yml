@@ -13,6 +13,7 @@ dependencies:
   - pip
   - python
   - pyyaml
+  - ruamel.yaml
   - scipy
   - setuptools
   - wisdem

@@ -1,0 +1,17 @@
+name: test
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - matplotlib
+  - numpy
+  - openmdao
+  - pip
+  - python
+  - pyyaml
+  - ruamel.yaml
+  - scipy
+  - setuptools
+
