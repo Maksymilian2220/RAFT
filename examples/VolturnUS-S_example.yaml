@@ -1092,6 +1092,14 @@ platform:
     dlsMax       :  5.0     # maximum node splitting section amount for platform members; can't be 0
     qtfPath      :  'IEA-15-240-RWT-UMaineSemi.12d'      # path to the qtf file for the platform
 
+    # # `pointInertias` in as optional input that allows the user to specify lumped inertial properties
+    # # of the platform in addition (or instead of) the distributed inertia properties of each member.
+    # pointInertias: # List of lumped inertial properties
+    #  - name : point1
+    #    mass : 1.7754e+7 # [kg]
+    #    moments_of_inertia: [1.251E+10, 1.251E+10, 2.367E+10, 0, 0, 0] # Jxx, Jyy, Jzz, Jxy, Jxz, Jyz [kg*m^2]
+    #    location : [0, 0, -14.94] # 
+
     members:   # list all members here
         
       - name      :  center_column             # [-]    an identifier (no longer has to be number)       
