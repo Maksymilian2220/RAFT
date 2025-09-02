@@ -1065,8 +1065,8 @@ turbine:
         rB        :  [ 0, 0, 144.582]          # [m]    and B coordinates
         shape     :  circ                      # [-]    circular or rectangular
         gamma     :  0.0                       # [deg]   twist angle about the member's z-axis
-        E         :  210e12                     # [Pa]   Young's modulus
-        G         :  80e12                      # [Pa]   shear modulus
+        E         :  210e9                     # [Pa]   Young's modulus
+        G         :  80e9                      # [Pa]   shear modulus
         
         # --- outer shell including hydro---
         # Simplified tower for testing - actual tower has more stations
