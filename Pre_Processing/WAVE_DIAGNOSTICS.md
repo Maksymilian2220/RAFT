@@ -23,6 +23,9 @@ serviceability filters. Existing base analysis tables are unchanged. It writes:
 Plots include combined-versus-wind height comparison, cumulative/exceedance
 curves, partition energy checks, wind-versus-wave density, monthly coverage and
 a 3D Hs/Tp/direction scatter with joint probability as colour (four variables).
+The saved paired wave-state CSV also produces a joint-probability plot of
+`swh - shww` versus combined-sea `pp1d`; this difference is descriptive and is
+not physical swell significant height.
 The main Hs/Tp plots share high-contrast turbo/logarithmic styling; the full and
 retained panels share colour normalization and mask zero-probability cells.
 

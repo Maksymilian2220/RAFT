@@ -1,6 +1,8 @@
 """Create special-course figures from previously exported CSV data.
 
 This script only reads existing CSV files and never runs RAFT.
+Generated files are grouped under ``results/special_course_full/data`` and
+``results/special_course_full/plots``.
 
 Run after SPECIAL_COURSE.py has completed:
 
@@ -16,6 +18,7 @@ import numpy as np
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = REPO_ROOT / "results" / "special_course_full"
+DATA_DIR = OUTPUT_DIR / "data"
 NATURAL_MODE_LABELS = ("Surge", "Sway", "Heave", "Roll", "Pitch", "Yaw")
 NATURAL_FREQUENCY_COLORS = (
     "#1f77b4", "#ff7f0e", "#2ca02c",
@@ -53,8 +56,11 @@ def read_natural_frequencies(path):
 
 
 def plot_frequency_results(output_dir):
-    rows = read_csv(output_dir / "plot_frequency_data.csv")
-    summary = read_csv(output_dir / "plot_case_summary.csv")
+    data_dir = output_dir / "data"
+    plot_dir = output_dir / "plots"
+    plot_dir.mkdir(parents=True, exist_ok=True)
+    rows = read_csv(data_dir / "frequency_response.csv")
+    summary = read_csv(data_dir / "case_summary.csv")
     frequencies = np.array(sorted({float(row["frequency_hz"]) for row in rows}))
     by_case = defaultdict(list)
     for row in rows:
@@ -63,7 +69,7 @@ def plot_frequency_results(output_dir):
         int(row["case_index"]): float(row["probability"]) for row in summary
     }
     natural_frequencies = read_natural_frequencies(
-        output_dir / "natural_frequencies.csv"
+        data_dir / "natural_frequencies.csv"
     )
 
     psd_names = ("heave_PSD", "pitch_PSD", "surge_PSD", "yaw_PSD")
@@ -90,25 +96,27 @@ def plot_frequency_results(output_dir):
         case: np.max(summary_values[case] / scale) for case in summary_values
     }
     critical_cases = sorted(scores, key=scores.get, reverse=True)[:5]
+    summary_by_case = {
+        int(row["case_index"]): row for row in summary
+    }
+
+    def case_legend_label(case):
+        case_summary = summary_by_case[case]
+        return (
+            f"P={probabilities[case]:.1%}, "
+            f"Hs={float(case_summary['wave_height_m']):.2f} m, "
+            f"Tp={float(case_summary['wave_period_s']):.1f} s"
+        )
 
     def plot_psds(cases, filename, title):
         fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharex=True)
         for axis, name, label in zip(axes.flat, psd_names, psd_labels):
             for case in cases:
                 case_rows = by_case[case]
-                case_summary = next(
-                    row for row in summary
-                    if int(row["case_index"]) == case
-                )
                 axis.plot(
                     frequencies,
                     [float(row[name]) for row in case_rows],
-                    label=(
-                        f"Case {case}: "
-                        f"Hs={float(case_summary['wave_height_m']):.2f} m, "
-                        f"Tp={float(case_summary['wave_period_s']):.1f} s, "
-                        f"P={probabilities[case]:.1%}"
-                    ),
+                    label=case_legend_label(case),
                 )
             for index, frequency in enumerate(natural_frequencies):
                 axis.axvline(
@@ -124,18 +132,96 @@ def plot_frequency_results(output_dir):
             axis.set_xlabel("Frequency (Hz)")
         fig.suptitle(title)
         fig.subplots_adjust(top=0.88, bottom=0.12, left=0.08, right=0.96)
-        fig.savefig(output_dir / filename, dpi=180)
+        fig.savefig(plot_dir / filename, dpi=180)
         plt.close(fig)
 
     plot_psds(
         common_cases,
-        "common_case_psds.png",
+        "most_probable_psds.png",
         "Response PSDs for the five most probable ERA5 cases",
     )
     plot_psds(
         critical_cases,
-        "critical_case_psds.png",
+        "highest_response_psds.png",
         "Response PSDs for the five most critical wave cases",
+    )
+
+    motion_metrics = (
+        ("surge_std", "Platform surge", "m"),
+        ("sway_std", "Platform sway", "m"),
+        ("heave_std", "Platform heave", "m"),
+        ("roll_std", "Platform roll", "deg"),
+        ("pitch_std", "Platform pitch", "deg"),
+        ("yaw_std", "Platform yaw", "deg"),
+        ("nacelle_surge_rms", "Nacelle surge", "m"),
+        ("nacelle_sway_rms", "Nacelle sway", "m"),
+        ("nacelle_heave_rms", "Nacelle heave", "m"),
+        ("nacelle_roll_rms", "Nacelle roll", "deg"),
+        ("nacelle_pitch_rms", "Nacelle pitch", "deg"),
+        ("nacelle_yaw_rms", "Nacelle yaw", "deg"),
+    )
+    acceleration_metrics = (
+        ("nacelle_surge_accel_rms", "Nacelle surge acceleration", "m/s^2"),
+        ("nacelle_sway_accel_rms", "Nacelle sway acceleration", "m/s^2"),
+        ("nacelle_heave_accel_rms", "Nacelle heave acceleration", "m/s^2"),
+        ("nacelle_roll_accel_rms", "Nacelle roll acceleration", "deg/s^2"),
+        ("nacelle_pitch_accel_rms", "Nacelle pitch acceleration", "deg/s^2"),
+        ("nacelle_yaw_accel_rms", "Nacelle yaw acceleration", "deg/s^2"),
+    )
+
+    def plot_rms_amplitudes(cases, filename, title, metrics):
+        labels = [label for _, label, _ in metrics]
+        units = [unit for _, _, unit in metrics]
+        values = np.array([
+            [float(summary_by_case[case][name]) for name, _, _ in metrics]
+            for case in cases
+        ])
+        x = np.arange(len(metrics))
+        width = 0.8 / len(cases)
+        fig, axis = plt.subplots(figsize=(14, 7), constrained_layout=True)
+        for rank, (case, row_values) in enumerate(zip(cases, values), start=1):
+            axis.bar(
+                x + (rank - 1.5) * width,
+                row_values,
+                width,
+                label=case_legend_label(case),
+            )
+        axis.set(
+            xlabel="Response channel",
+            ylabel="RMS response amplitude",
+            title=title,
+            xticks=x,
+            xticklabels=[f"{label}\n[{unit}]" for label, unit in zip(labels, units)],
+        )
+        axis.grid(axis="y", alpha=0.25)
+        axis.legend(fontsize=8)
+        axis.spines[["top", "right"]].set_visible(False)
+        fig.savefig(plot_dir / filename, dpi=180)
+        plt.close(fig)
+
+    plot_rms_amplitudes(
+        common_cases,
+        "most_probable_motion_rms.png",
+        "RMS motion amplitudes for the five most probable ERA5 cases",
+        motion_metrics,
+    )
+    plot_rms_amplitudes(
+        critical_cases,
+        "highest_response_motion_rms.png",
+        "RMS motion amplitudes for the five most critical wave cases",
+        motion_metrics,
+    )
+    plot_rms_amplitudes(
+        common_cases,
+        "most_probable_acceleration_rms.png",
+        "RMS acceleration amplitudes for the five most probable ERA5 cases",
+        acceleration_metrics,
+    )
+    plot_rms_amplitudes(
+        critical_cases,
+        "highest_response_acceleration_rms.png",
+        "RMS acceleration amplitudes for the five most critical wave cases",
+        acceleration_metrics,
     )
 
     rao_names = (
@@ -146,25 +232,27 @@ def plot_frequency_results(output_dir):
         ("pitch_rao", "Pitch", "rad/m"),
         ("yaw_rao", "Yaw", "rad/m"),
         ("nacelle_surge_rao", "Nacelle surge", "m/m"),
+        ("nacelle_sway_rao", "Nacelle sway", "m/m"),
+        ("nacelle_heave_rao", "Nacelle heave", "m/m"),
+        ("nacelle_roll_rao", "Nacelle roll", "rad/m"),
+        ("nacelle_pitch_rao", "Nacelle pitch", "rad/m"),
+        ("nacelle_yaw_rao", "Nacelle yaw", "rad/m"),
+        ("nacelle_surge_accel_rao", "Nacelle surge acceleration", "m/s^2/m"),
+        ("nacelle_sway_accel_rao", "Nacelle sway acceleration", "m/s^2/m"),
+        ("nacelle_heave_accel_rao", "Nacelle heave acceleration", "m/s^2/m"),
+        ("nacelle_roll_accel_rao", "Nacelle roll acceleration", "rad/s^2/m"),
+        ("nacelle_pitch_accel_rao", "Nacelle pitch acceleration", "rad/s^2/m"),
+        ("nacelle_yaw_accel_rao", "Nacelle yaw acceleration", "rad/s^2/m"),
     )
     def plot_raos(cases, rao_dir, filename_suffix, title_suffix):
         rao_dir.mkdir(parents=True, exist_ok=True)
         for name, label, units in rao_names:
             fig, axis = plt.subplots(figsize=(8, 5), constrained_layout=True)
             for case in cases:
-                case_summary = next(
-                    row for row in summary
-                    if int(row["case_index"]) == case
-                )
                 axis.plot(
                     frequencies,
                     [float(row[name]) for row in by_case[case]],
-                    label=(
-                        f"Case {case}: "
-                        f"Hs={float(case_summary['wave_height_m']):.2f} m, "
-                        f"Tp={float(case_summary['wave_period_s']):.1f} s, "
-                        f"P={probabilities[case]:.1%}"
-                    ),
+                    label=case_legend_label(case),
                 )
             for index, frequency in enumerate(natural_frequencies):
                 axis.axvline(
@@ -175,7 +263,7 @@ def plot_frequency_results(output_dir):
             axis.set(
                 xlabel="Frequency [Hz]",
                 ylabel=f"RAO [{units}]",
-                title=f"{label} displacement RAO ({title_suffix} cases)",
+                title=f"{label} RAO ({title_suffix} cases)",
             )
             axis.grid(alpha=0.25)
             axis.legend(fontsize=8)
@@ -186,21 +274,23 @@ def plot_frequency_results(output_dir):
             )
             plt.close(fig)
 
-    plot_raos(common_cases, output_dir / "raos", "common_cases", "common")
     plot_raos(
-        critical_cases,
-        output_dir / "raos_critical",
+        common_cases, plot_dir / "raos" / "common_cases",
+        "common_cases", "most probable",
+    )
+    plot_raos(
+        critical_cases, plot_dir / "raos" / "critical_cases",
         "critical_cases",
-        "critical",
+        "highest response",
     )
 
 
 def plot_sensitivity(
-        output_dir, input_folder="sensitivity_wave_direction",
-        plot_folder="sensitivity_wave_direction", case_group="common"):
+        output_dir, input_folder="common_cases",
+        plot_folder="common_cases", case_group="Most probable"):
     rows = read_csv(
-        output_dir / input_folder
-        / "wave_direction_sensitivity.csv"
+        output_dir / "data" / "wave_heading_sensitivity" / input_folder
+        / "response_by_heading.csv"
     )
     headings = sorted({float(row["wave_heading_deg"]) for row in rows})
     metrics = (
@@ -211,14 +301,30 @@ def plot_sensitivity(
         ("pitch_std", "Pitch RMS (deg)"),
         ("yaw_std", "Yaw RMS (deg)"),
         ("AxRNA_std", "Nacelle longitudinal acceleration RMS (m/s^2)"),
+        ("nacelle_surge_rms", "Nacelle surge RMS (m)"),
+        ("nacelle_sway_rms", "Nacelle sway RMS (m)"),
+        ("nacelle_heave_rms", "Nacelle heave RMS (m)"),
+        ("nacelle_roll_rms", "Nacelle roll RMS (deg)"),
+        ("nacelle_pitch_rms", "Nacelle pitch RMS (deg)"),
+        ("nacelle_yaw_rms", "Nacelle yaw RMS (deg)"),
+        ("nacelle_surge_accel_rms", "Nacelle surge acceleration RMS (m/s^2)"),
+        ("nacelle_sway_accel_rms", "Nacelle sway acceleration RMS (m/s^2)"),
+        ("nacelle_heave_accel_rms", "Nacelle heave acceleration RMS (m/s^2)"),
+        ("nacelle_roll_accel_rms", "Nacelle roll acceleration RMS (deg/s^2)"),
+        ("nacelle_pitch_accel_rms", "Nacelle pitch acceleration RMS (deg/s^2)"),
+        ("nacelle_yaw_accel_rms", "Nacelle yaw acceleration RMS (deg/s^2)"),
     )
-    plot_dir = output_dir / plot_folder
+    plot_dir = (
+        output_dir / "plots" / "wave_heading_sensitivity" / plot_folder
+    )
     plot_dir.mkdir(parents=True, exist_ok=True)
     for metric, label in metrics:
         fig, axis = plt.subplots(figsize=(8, 5), constrained_layout=True)
-        for rank in sorted({int(row["case_rank"]) for row in rows}):
+        labels = sorted({row["selection_label"] for row in rows})
+        for selection_label in labels:
             selected = [
-                row for row in rows if int(row["case_rank"]) == rank
+                row for row in rows
+                if row["selection_label"] == selection_label
             ]
             selected.sort(key=lambda row: float(row["wave_heading_deg"]))
             case = selected[0]
@@ -227,7 +333,7 @@ def plot_sensitivity(
                 [float(row[metric]) for row in selected],
                 "o-",
                 label=(
-                    f"Rank {rank}, Case {case['original_case_index']}: "
+                    f"{selection_label}: "
                     f"Hs={float(case['wave_height_m']):.2f} m, "
                     f"Tp={float(case['wave_period_s']):.1f} s, "
                     f"P={float(case['probability']):.1%}"
@@ -236,7 +342,7 @@ def plot_sensitivity(
         axis.set(
             xlabel="Wave heading (deg)",
             ylabel=label,
-            title=f"{label} versus wave heading ({case_group} cases)",
+            title=f"{label} versus wave heading ({case_group})",
             xticks=headings,
         )
         axis.grid(alpha=0.25)
@@ -249,9 +355,9 @@ def plot_sensitivity(
 
 def main():
     required = (
-        OUTPUT_DIR / "plot_frequency_data.csv",
-        OUTPUT_DIR / "plot_case_summary.csv",
-        OUTPUT_DIR / "natural_frequencies.csv",
+        DATA_DIR / "frequency_response.csv",
+        DATA_DIR / "case_summary.csv",
+        DATA_DIR / "natural_frequencies.csv",
     )
     missing = [str(path) for path in required if not path.exists()]
     if missing:
@@ -260,21 +366,21 @@ def main():
         )
     plot_frequency_results(OUTPUT_DIR)
     sensitivity_csv = (
-        OUTPUT_DIR / "sensitivity_wave_direction"
-        / "wave_direction_sensitivity.csv"
+        DATA_DIR / "wave_heading_sensitivity" / "common_cases"
+        / "response_by_heading.csv"
     )
     if sensitivity_csv.exists():
         plot_sensitivity(OUTPUT_DIR)
     critical_sensitivity_csv = (
-        OUTPUT_DIR / "sensitivity_wave_direction_critical"
-        / "wave_direction_sensitivity.csv"
+        DATA_DIR / "wave_heading_sensitivity" / "critical_cases"
+        / "response_by_heading.csv"
     )
     if critical_sensitivity_csv.exists():
-        plot_sensitivity(
+            plot_sensitivity(
             OUTPUT_DIR,
-            input_folder="sensitivity_wave_direction_critical",
-            plot_folder="sensitivity_wave_direction_critical",
-            case_group="critical",
+            input_folder="critical_cases",
+            plot_folder="critical_cases",
+            case_group="Highest response",
         )
     else:
         print(

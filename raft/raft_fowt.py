@@ -2446,7 +2446,13 @@ class FOWT():
             results['AzRNA_max'][ir]   = results['AzRNA_avg'][ir]+3*results['AzRNA_std'][ir]
             results['AzRNA_min'][ir]   = results['AzRNA_avg'][ir]-3*results['AzRNA_std'][ir]
 
-        results['nacelle_surge_RA'] = XiHub[:, 0::6, :]
+        nacelle_dofs = ('surge', 'sway', 'heave', 'roll', 'pitch', 'yaw')
+        for dof_index, dof_name in enumerate(nacelle_dofs):
+            nacelle_motion = XiHub[:, dof_index::6, :]
+            results[f'nacelle_{dof_name}_RA'] = nacelle_motion
+            results[f'nacelle_{dof_name}_accel_RA'] = (
+                -(self.w**2) * nacelle_motion
+            )
 
 
         # tower base bending moment

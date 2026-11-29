@@ -1,5 +1,5 @@
 {
-  "input_directory": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\Pre_Processing\\era5_processed",
+  "input_directory": "C:\\Users\\leif-\\Documents\\1_DTU\\4_Fall_26\\Special_Course_SGRE\\RAFT\\Pre_Processing\\era5_processed",
   "site": {
     "latitude": 58.6296,
     "longitude": -3.8403666667
@@ -52,7 +52,7 @@
   },
   "discard_denominator": 175320,
   "source_packages": [
-    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\Pre_Processing\\era5_processed\\era5_point_2006_2025.parquet"
+    "C:\\Users\\leif-\\Documents\\1_DTU\\4_Fall_26\\Special_Course_SGRE\\RAFT\\Pre_Processing\\era5_processed\\era5_point_2006_2025.parquet"
   ],
   "monthly_source_selection": {},
   "source_files": 1,
