@@ -58,7 +58,7 @@
     "Wave spectral peakedness wsp is not JONSWAP gamma.",
     "Bulk Hs and Tp alone do not identify spectral gamma."
   ],
-  "cache_file": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\Pre_Processing\\era5_processed\\era5_point_2006_2025.parquet",
+  "cache_file": "C:\\Users\\leif-\\Documents\\1_DTU\\4_Fall_26\\Special_Course_SGRE\\RAFT\\Pre_Processing\\era5_processed\\era5_point_2006_2025.parquet",
   "location": {
     "latitude": 59.0,
     "longitude": -4.0
