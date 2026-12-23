@@ -5,11 +5,13 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.colors import LogNorm
+from matplotlib.colors import LogNorm, TwoSlopeNorm
 
 plt.switch_backend("Agg")
 
@@ -29,6 +31,27 @@ DIRECTION_LABELS = {
     "wind_waves": "wind waves",
     "total_swell": "total swell",
 }
+
+
+def _finite_column(
+    rows: list[dict[str, str]], path: Path, column: str
+) -> np.ndarray:
+    return np.array([numeric(row[column], path, column) for row in rows])
+
+
+def _timestamp(row: dict[str, str]) -> datetime:
+    return datetime.fromisoformat(row["valid_time"].replace("Z", "+00:00"))
+
+
+def _save_empty_message(
+    output_dir: Path, filename: str, message: str,
+) -> None:
+    figure, axis = plt.subplots(figsize=(9, 5), constrained_layout=True)
+    axis.text(0.5, 0.5, message, ha="center", va="center",
+              transform=axis.transAxes)
+    axis.set_axis_off()
+    figure.savefig(output_dir / filename, dpi=200)
+    plt.close(figure)
 
 
 def read_csv_rows(
@@ -461,6 +484,174 @@ def plot_three_way_height_comparison(
     plt.close(figure)
 
 
+def difference_peak_period_matrix(
+    rows: list[dict[str, str]], path: Path,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:
+    differences = np.array([
+        numeric(row["swh_minus_shww_m"], path, "swh_minus_shww_m")
+        for row in rows
+    ])
+    periods = np.array([
+        numeric(row["peak_period_s"], path, "peak_period_s")
+        for row in rows
+    ])
+    valid = np.isfinite(differences) & np.isfinite(periods)
+    differences = differences[valid]
+    periods = periods[valid]
+    if not differences.size:
+        raise ValueError(
+            f"No finite difference/peak-period pairs found in {path.name}"
+        )
+    difference_half_range = max(
+        0.1, 0.1 * np.ceil(np.max(np.abs(differences)) / 0.1)
+    )
+    difference_edges = np.arange(
+        -difference_half_range - 0.05, difference_half_range + 0.1, 0.1
+    )
+    period_lower = 0.25 * np.floor(np.min(periods) / 0.25)
+    period_upper = max(
+        period_lower + 0.25, 0.25 * np.ceil(np.max(periods) / 0.25)
+    )
+    period_edges = np.arange(period_lower, period_upper + 0.125, 0.25)
+    matrix, _, _ = np.histogram2d(
+        differences, periods, bins=(difference_edges, period_edges)
+    )
+    matrix /= differences.size
+    return difference_edges, period_edges, matrix, differences.size
+
+
+def plot_hs_difference_peak_period(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "wave_state_data.csv"
+    if not path.is_file():
+        return
+    rows = read_csv_rows(path, {"swh_minus_shww_m", "peak_period_s"})
+    if not rows:
+        print("No wave-state rows; skipping Hs-difference/period plot")
+        return
+    difference_edges, period_edges, matrix, paired_count = (
+        difference_peak_period_matrix(rows, path)
+    )
+    colormap = plt.get_cmap("turbo").copy()
+    colormap.set_bad("#e6e6e6")
+    positive = matrix[matrix > 0]
+    norm = LogNorm(vmin=float(positive.min()), vmax=float(positive.max()))
+    figure, axis = plt.subplots(figsize=(10, 6), constrained_layout=True)
+    image = axis.pcolormesh(
+        period_edges, difference_edges,
+        np.ma.masked_less_equal(matrix, 0),
+        shading="auto", cmap=colormap, norm=norm,
+    )
+    date_text = ""
+    if rows and "valid_time" in rows[0]:
+        timestamps = [row["valid_time"] for row in rows if row["valid_time"]]
+        if timestamps:
+            date_text = f", {timestamps[0][:10]} to {timestamps[-1][:10]}"
+    axis.axhline(0, color="black", linewidth=0.8, linestyle="--")
+    axis.set(
+        xlabel="Combined-sea peak period pp1d (s)",
+        ylabel="Difference swh - shww (m), not physical swell Hs",
+        title=(
+            "Joint probability of combined-minus-wind-wave height difference"
+            f"\nn={paired_count:,} finite paired hours{date_text}"
+        ),
+    )
+    figure.colorbar(image, ax=axis, label="Bin probability (log scale)")
+    figure.savefig(
+        output_dir / "hs_difference_peak_period_joint_probability.png",
+        dpi=200,
+    )
+    plt.close(figure)
+
+
+def hs_tp_difference_matrix(
+    rows: list[dict[str, str]], path: Path, bin_width: float = 0.25,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:
+    heights = np.array([
+        numeric(row["shww_m"], path, "shww_m") for row in rows
+    ])
+    periods = np.array([
+        numeric(row["peak_period_s"], path, "peak_period_s") for row in rows
+    ])
+    differences = np.array([
+        numeric(row["swh_minus_shww_m"], path, "swh_minus_shww_m")
+        for row in rows
+    ])
+    valid = (
+        np.isfinite(heights) & np.isfinite(periods)
+        & np.isfinite(differences) & (heights >= 0) & (periods >= 0)
+    )
+    heights = heights[valid]
+    periods = periods[valid]
+    differences = differences[valid]
+    if not differences.size:
+        raise ValueError(f"No finite Hs/Tp/difference rows found in {path.name}")
+
+    hs_edges = np.arange(
+        bin_width * np.floor(heights.min() / bin_width),
+        bin_width * np.ceil(heights.max() / bin_width) + bin_width * 0.5,
+        bin_width,
+    )
+    period_edges = np.arange(
+        bin_width * np.floor(periods.min() / bin_width),
+        bin_width * np.ceil(periods.max() / bin_width) + bin_width * 0.5,
+        bin_width,
+    )
+    hs_indices = np.clip(
+        np.digitize(heights, hs_edges, right=False) - 1,
+        0, hs_edges.size - 2,
+    )
+    period_indices = np.clip(
+        np.digitize(periods, period_edges, right=False) - 1,
+        0, period_edges.size - 2,
+    )
+    sums = np.zeros((hs_edges.size - 1, period_edges.size - 1))
+    counts = np.zeros_like(sums, dtype=int)
+    np.add.at(sums, (hs_indices, period_indices), differences)
+    np.add.at(counts, (hs_indices, period_indices), 1)
+    means = np.full_like(sums, np.nan)
+    np.divide(sums, counts, out=means, where=counts > 0)
+    return hs_edges, period_edges, means, counts, differences.size
+
+
+def plot_hs_tp_difference(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "wave_state_data.csv"
+    if not path.is_file():
+        return
+    rows = read_csv_rows(
+        path, {"shww_m", "peak_period_s", "swh_minus_shww_m"}
+    )
+    hs_edges, period_edges, means, _counts, paired_count = (
+        hs_tp_difference_matrix(rows, path)
+    )
+    finite_means = means[np.isfinite(means)]
+    limit = max(float(np.max(np.abs(finite_means))), 0.01)
+    colormap = plt.get_cmap("RdBu_r").copy()
+    colormap.set_bad("#e6e6e6")
+    figure, axis = plt.subplots(figsize=(10, 6), constrained_layout=True)
+    image = axis.pcolormesh(
+        hs_edges, period_edges, np.ma.masked_invalid(means).T,
+        shading="auto", cmap=colormap,
+        norm=TwoSlopeNorm(vmin=-limit, vcenter=0, vmax=limit),
+    )
+    axis.set(
+        xlabel="Wind-wave significant height Hs = shww (m)",
+        ylabel="Combined-sea peak period pp1d (s)",
+        title=(
+            "Mean combined-minus-wind-wave height by Hs/Tp bin"
+            f"\nn={paired_count:,} finite paired hours"
+        ),
+    )
+    figure.colorbar(
+        image, ax=axis, label="Mean swh - shww (m)"
+    )
+    figure.savefig(output_dir / "hs_tp_mean_difference.png", dpi=200)
+    plt.close(figure)
+
+
 def plot_direction_rose(results_dir: Path, output_dir: Path) -> None:
     path = results_dir / "wind_direction_frequency.csv"
     rows = read_csv_rows(
@@ -642,6 +833,517 @@ def plot_directional_probability(results_dir: Path, output_dir: Path) -> None:
     plt.close(figure)
 
 
+def plot_workability_retention_map(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "raft_event_raster.csv"
+    if not path.is_file():
+        return
+    rows = read_csv_rows(path, {
+        "hs_lower_m", "hs_upper_m", "tp_lower_s", "tp_upper_s",
+        "full_probability", "retained_probability_of_all",
+    })
+    hs_edges = np.array(sorted({
+        numeric(row["hs_lower_m"], path, "hs_lower_m") for row in rows
+    } | {
+        numeric(row["hs_upper_m"], path, "hs_upper_m") for row in rows
+    }))
+    tp_edges = np.array(sorted({
+        numeric(row["tp_lower_s"], path, "tp_lower_s") for row in rows
+    } | {
+        numeric(row["tp_upper_s"], path, "tp_upper_s") for row in rows
+    }))
+    full = np.full((len(hs_edges) - 1, len(tp_edges) - 1, ), np.nan)
+    retained = full.copy()
+    for row in rows:
+        i = np.searchsorted(hs_edges, numeric(row["hs_lower_m"], path, "hs_lower_m"))
+        j = np.searchsorted(tp_edges, numeric(row["tp_lower_s"], path, "tp_lower_s"))
+        full[i, j] = numeric(row["full_probability"], path, "full_probability")
+        retained[i, j] = numeric(
+            row["retained_probability_of_all"], path,
+            "retained_probability_of_all",
+        )
+    ratio = np.divide(retained, full, out=np.full_like(full, np.nan), where=full > 0)
+    figure, axes = plt.subplots(1, 3, figsize=(18, 5), constrained_layout=True)
+    for axis, matrix, title, label in (
+        (axes[0], full, "All wave states", "Probability"),
+        (axes[1], retained, "Retained/workable wave states", "Probability"),
+        (axes[2], ratio, "Retention by wave state", "Retained fraction"),
+    ):
+        image = axis.pcolormesh(
+            hs_edges, tp_edges, np.ma.masked_invalid(matrix.T),
+            shading="auto", cmap="viridis", vmin=0,
+            vmax=1 if axis is axes[2] else None,
+        )
+        axis.set(xlabel="Wind-wave Hs (m)", ylabel="Peak period (s)",
+                 title=title)
+        figure.colorbar(image, ax=axis, label=label)
+    figure.savefig(output_dir / "workability_retention_map.png", dpi=200)
+    plt.close(figure)
+
+
+def _monthly_summary_rows(
+    results_dir: Path,
+) -> tuple[Path, list[dict[str, str]]]:
+    path = results_dir / "monthly_summary.csv"
+    rows = read_csv_rows(path, {
+        "year", "month", "workable_occurrence_probability",
+        "mean_peak_period_s", "mean_wind_speed_10m_ms",
+    })
+    for row in rows:
+        row.setdefault("mean_shww_m", "")
+    return path, rows
+
+
+def plot_temporal_seasonal_climatology(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path, rows = _monthly_summary_rows(results_dir)
+    if not rows:
+        return
+    dates = [datetime(int(row["year"]), int(row["month"]), 15) for row in rows]
+    series = {
+        "Accessibility probability\n(Hs < 2.5 m and U10 < 20 m/s)": _finite_column(
+            rows, path, "workable_occurrence_probability"
+        ),
+        "Mean wind-wave Hs (m)": _finite_column(rows, path, "mean_shww_m"),
+        "Mean peak period (s)": _finite_column(rows, path, "mean_peak_period_s"),
+    }
+    figure, axes = plt.subplots(3, 1, figsize=(14, 11), sharex=True,
+                                constrained_layout=True)
+    for axis, (label, values) in zip(axes, series.items()):
+        axis.plot(dates, values, color="#0072b2", alpha=0.45, linewidth=0.8)
+        if values.size >= 12:
+            rolling = np.convolve(values, np.ones(12) / 12, mode="valid")
+            axis.plot(dates[11:], rolling, color="#d55e00", linewidth=2,
+                      label="12-month rolling mean")
+        axis.set_ylabel(label)
+        axis.grid(alpha=0.2)
+        axis.legend(loc="best")
+    axes[-1].set_xlabel("Month")
+    figure.savefig(output_dir / "temporal_wave_climatology.png", dpi=200)
+    plt.close(figure)
+
+    month = np.array([int(row["month"]) for row in rows])
+    climatology = {
+        "Mean wind-wave Hs (m)": np.array([
+            np.nanmean([
+                float(row["mean_shww_m"]) for row in rows
+                if int(row["month"]) == m and row["mean_shww_m"]
+            ]) if any(
+                int(row["month"]) == m and row["mean_shww_m"] for row in rows
+            ) else np.nan
+            for m in range(1, 13)
+        ]),
+        "Mean peak period (s)": np.array([
+            np.nanmean([float(row["mean_peak_period_s"]) for row in rows if int(row["month"]) == m])
+            for m in range(1, 13)
+        ]),
+        "Mean wind speed (m/s)": np.array([
+            np.nanmean([
+                float(row["mean_wind_speed_10m_ms"]) for row in rows
+                if int(row["month"]) == m
+            ]) for m in range(1, 13)
+        ]),
+    }
+    calendar = results_dir / "calendar_month_summary.csv"
+    if calendar.is_file():
+        calendar_rows = read_csv_rows(calendar, {
+            "month", "workable_occurrence_probability",
+        })
+        workable = np.array([
+            numeric(next(row for row in calendar_rows
+                         if int(row["month"]) == m)["workable_occurrence_probability"],
+                    calendar, "workable_occurrence_probability")
+            for m in range(1, 13)
+        ])
+    else:
+        workable = np.array([
+            np.nanmean([float(row["workable_occurrence_probability"])
+                        for row in rows if int(row["month"]) == m])
+            for m in range(1, 13)
+        ])
+    figure, axes = plt.subplots(2, 2, figsize=(13, 8), constrained_layout=True)
+    for axis, (label, values) in zip(axes.flat, climatology.items()):
+        axis.plot(range(1, 13), values, marker="o")
+        axis.set(xlabel="Calendar month", ylabel=label, title=label)
+        axis.set_xticks(range(1, 13))
+        axis.grid(alpha=0.2)
+    axes[1, 1].plot(range(1, 13), 100 * workable, marker="o", color="#009e73")
+    axes[1, 1].set(
+        xlabel="Calendar month",
+        ylabel="Accessible hours (%)",
+        title="Seasonal accessibility\n(Hs < 2.5 m and U10 < 20 m/s)",
+    )
+    axes[1, 1].set_xticks(range(1, 13))
+    axes[1, 1].grid(alpha=0.2)
+    figure.savefig(output_dir / "seasonal_wave_climatology.png", dpi=200)
+    plt.close(figure)
+
+    bin_path = results_dir / "monthly_wave_bin_statistics.csv"
+    if bin_path.is_file():
+        bin_rows = read_csv_rows(bin_path, {
+            "year", "month", "hs_center_m", "tp_center_s",
+            "probability_of_all_valid_hours",
+        })
+        years = sorted({int(row["year"]) for row in bin_rows})
+        figure, axes = plt.subplots(
+            4, 5, figsize=(18, 14), constrained_layout=True,
+        )
+        axes = np.asarray(axes).ravel()
+        positive = np.array([
+            numeric(row["probability_of_all_valid_hours"], bin_path,
+                    "probability_of_all_valid_hours")
+            for row in bin_rows
+        ])
+        norm = LogNorm(vmin=max(float(positive[positive > 0].min()), 1e-8),
+                       vmax=float(positive.max()))
+        hs = sorted({float(row["hs_center_m"]) for row in bin_rows})
+        tp = sorted({float(row["tp_center_s"]) for row in bin_rows})
+
+        def probability_matrix(selected: list[dict[str, str]]) -> np.ndarray:
+            matrix = np.zeros((len(hs), len(tp)))
+            for row in selected:
+                matrix[hs.index(float(row["hs_center_m"])),
+                       tp.index(float(row["tp_center_s"]))] += float(
+                           row["probability_of_all_valid_hours"]
+                       )
+            return matrix
+
+        all_matrix = probability_matrix(bin_rows)
+        all_figure, all_axis = plt.subplots(figsize=(8, 6),
+                                             constrained_layout=True)
+        all_image = all_axis.imshow(
+            all_matrix.T, origin="lower", aspect="auto",
+            cmap="turbo", norm=norm,
+        )
+        all_axis.set(title="All years", xlabel="Hs bin", ylabel="Tp bin")
+        all_figure.colorbar(all_image, ax=all_axis,
+                            label="Occurrence probability")
+        all_figure.savefig(
+            output_dir / "all_years_wave_state_probability.png", dpi=200
+        )
+        plt.close(all_figure)
+        image = None
+        for axis, year in zip(axes, years):
+            selected = [row for row in bin_rows if int(row["year"]) == year]
+            matrix = probability_matrix(selected)
+            image = axis.imshow(matrix.T, origin="lower", aspect="auto",
+                                cmap="turbo", norm=norm)
+            axis.set(title=str(year), xlabel="Hs bin", ylabel="Tp bin")
+        if image is not None:
+            figure.colorbar(image, ax=list(axes),
+                            label="Occurrence probability")
+        figure.savefig(output_dir / "annual_wave_state_heatmaps.png", dpi=200)
+        plt.close(figure)
+
+
+def plot_wind_wave_coupling(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "wave_bin_statistics.csv"
+    if not path.is_file():
+        return
+    rows = read_csv_rows(path, {
+        "hs_center_m", "tp_center_s", "probability_of_all_valid_hours",
+        "mean_wind_speed_10m_ms", "mean_wind_speed_100m_ms",
+    })
+    hs = _finite_column(rows, path, "hs_center_m")
+    tp = _finite_column(rows, path, "tp_center_s")
+    probability = _finite_column(rows, path, "probability_of_all_valid_hours")
+    wind10 = _finite_column(rows, path, "mean_wind_speed_10m_ms")
+    wind100 = _finite_column(rows, path, "mean_wind_speed_100m_ms")
+    valid = np.isfinite(hs) & np.isfinite(tp) & np.isfinite(probability)
+    figure, axes = plt.subplots(2, 2, figsize=(13, 10), constrained_layout=True)
+    for axis, values, title in (
+        (axes[0, 0], wind10, "Mean 10 m wind speed"),
+        (axes[0, 1], (wind10 >= 15).astype(float), "10 m wind-speed exceedance"),
+        (axes[1, 0], wind10 - wind100, "10 m minus 100 m wind speed"),
+    ):
+        selected = valid & np.isfinite(values)
+        image = axis.scatter(hs[selected], tp[selected], c=values[selected],
+                             s=20 + 500 * probability[selected],
+                             cmap="viridis", alpha=0.75)
+        axis.set(xlabel="Wind-wave Hs (m)", ylabel="Peak period (s)",
+                 title=title)
+        figure.colorbar(image, ax=axis, label=title)
+    comparison = results_dir / "wave_height_comparison.csv"
+    if comparison.is_file():
+        with comparison.open(newline="", encoding="utf-8") as handle:
+            comparison_fields = set(csv.DictReader(handle).fieldnames or ())
+        if not {"swh_m", "shww_m", "wind_speed_10m_ms"} <= comparison_fields:
+            axes[1, 1].set_axis_off()
+            figure.savefig(output_dir / "wind_wave_coupling.png", dpi=200)
+            plt.close(figure)
+            return
+        comparison_rows = read_csv_rows(comparison, {
+            "swh_m", "shww_m", "wind_speed_10m_ms",
+        })
+        x = _finite_column(comparison_rows, comparison, "wind_speed_10m_ms")
+        y = _finite_column(comparison_rows, comparison, "shww_m")
+        selected = np.isfinite(x) & np.isfinite(y)
+        image = axes[1, 1].hexbin(x[selected], y[selected], gridsize=55,
+                                  mincnt=1, bins="log", cmap="turbo")
+        figure.colorbar(image, ax=axes[1, 1], label="Hourly observations")
+        axes[1, 1].set(xlabel="10 m wind speed (m/s)",
+                       ylabel="Wind-wave Hs (m)",
+                       title="Wind speed versus wind-wave height")
+    else:
+        axes[1, 1].set_axis_off()
+    figure.savefig(output_dir / "wind_wave_coupling.png", dpi=200)
+    plt.close(figure)
+
+
+def plot_direction_relationships(
+    results_dir: Path, output_dir: Path
+) -> None:
+    frequency_path = results_dir / "wind_direction_frequency.csv"
+    directional_path = results_dir / "directional_wave_probability.csv"
+    if not frequency_path.is_file() or not directional_path.is_file():
+        return
+    frequency = read_csv_rows(frequency_path, {
+        "direction_source", "sector_center_deg", "probability",
+    })
+    directional = read_csv_rows(directional_path, {
+        "height_source", "direction_source", "hs_m", "tp_s",
+        "direction_deg", "probability",
+    })
+    figure, axes = plt.subplots(
+        1, 2, figsize=(12, 5), subplot_kw={"projection": "polar"},
+        constrained_layout=True,
+    )
+    for source in ("wind_10m", "mean_wave", "wind_waves", "total_swell"):
+        selected = [row for row in frequency if row["direction_source"] == source]
+        if not selected:
+            continue
+        axes[0].plot(
+            np.r_[np.deg2rad([float(row["sector_center_deg"]) for row in selected]),
+                  np.deg2rad(float(selected[0]["sector_center_deg"]))],
+            np.r_[ [float(row["probability"]) for row in selected],
+                   float(selected[0]["probability"])],
+            label=DIRECTION_LABELS.get(source, source),
+        )
+    axes[0].set_theta_zero_location("N")
+    axes[0].set_theta_direction(-1)
+    axes[0].set_title("Wind and wave directional frequency")
+    axes[0].legend(fontsize=8, loc="upper right", bbox_to_anchor=(1.35, 1.1))
+    wave_rows = [row for row in directional if row["direction_source"] == "mwd"]
+    for label, lower, upper in (("Hs < 1 m", 0, 1), ("1 <= Hs < 2 m", 1, 2),
+                                ("Hs >= 2 m", 2, np.inf)):
+        selected = [row for row in wave_rows if lower <= float(row["hs_m"]) < upper]
+        if not selected:
+            continue
+        grouped = defaultdict(float)
+        for row in selected:
+            grouped[round(float(row["direction_deg"]) / 22.5) * 22.5] += float(
+                row["probability"]
+            )
+        centers = sorted(grouped)
+        axes[1].plot(np.r_[np.deg2rad(centers), np.deg2rad(centers[0])],
+                     np.r_[ [grouped[c] for c in centers], grouped[centers[0]]],
+                     label=label)
+    axes[1].set_theta_zero_location("N")
+    axes[1].set_theta_direction(-1)
+    axes[1].set_title("Wave-direction rose by Hs class")
+    axes[1].legend(fontsize=8)
+    figure.savefig(output_dir / "directional_relationships.png", dpi=200)
+    plt.close(figure)
+
+    figure, axes = plt.subplots(1, 2, figsize=(13, 5), constrained_layout=True)
+    for axis, source in zip(axes, ("mwd", "mdww")):
+        selected = [row for row in directional
+                    if row["direction_source"] == source]
+        if not selected:
+            axis.set_axis_off()
+            continue
+        image = axis.scatter(
+            [float(row["hs_m"]) for row in selected],
+            [float(row["tp_s"]) for row in selected],
+            c=[float(row["direction_deg"]) for row in selected],
+            s=12, cmap="hsv", vmin=0, vmax=360,
+        )
+        axis.set(xlabel="Hs (m)", ylabel="Peak period (s)",
+                 title=f"Joint direction, Hs and Tp ({source})")
+        figure.colorbar(image, ax=axis, label="Direction from north (deg)")
+    figure.savefig(output_dir / "joint_wave_direction_hs_tp.png", dpi=200)
+    plt.close(figure)
+
+
+def plot_swell_contribution(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "wave_height_comparison.csv"
+    if not path.is_file():
+        return
+    with path.open(newline="", encoding="utf-8") as handle:
+        fields = set(csv.DictReader(handle).fieldnames or ())
+    required = {
+        "swh_m", "shww_m", "shts_m", "energy_swell_proxy_m",
+        "energy_residual_m2", "wind_speed_10m_ms",
+    }
+    if not required <= fields:
+        return
+    rows = read_csv_rows(path, {
+        "valid_time", "swh_m", "shww_m", "shts_m",
+        "energy_swell_proxy_m", "energy_residual_m2", "wind_speed_10m_ms",
+    })
+    data = {column: _finite_column(rows, path, column) for column in (
+        "swh_m", "shww_m", "shts_m", "energy_swell_proxy_m",
+        "energy_residual_m2", "wind_speed_10m_ms",
+    )}
+    common = np.isfinite(data["swh_m"]) & np.isfinite(data["shww_m"])
+    swell = np.divide(data["shts_m"], data["swh_m"],
+                      out=np.full_like(data["swh_m"], np.nan),
+                      where=data["swh_m"] > 0)
+    wind_fraction = np.divide(data["shww_m"], data["swh_m"],
+                               out=np.full_like(data["swh_m"], np.nan),
+                               where=data["swh_m"] > 0)
+    figure, axes = plt.subplots(2, 2, figsize=(13, 10), constrained_layout=True)
+    selected = common & np.isfinite(swell)
+    axes[0, 0].hexbin(data["swh_m"][selected], swell[selected],
+                      gridsize=55, mincnt=1, bins="log")
+    axes[0, 0].set(xlabel="Combined Hs (m)", ylabel="Swell fraction",
+                   title="Swell fraction versus combined Hs")
+    selected = np.isfinite(data["wind_speed_10m_ms"]) & np.isfinite(wind_fraction)
+    axes[0, 1].hexbin(data["wind_speed_10m_ms"][selected], wind_fraction[selected],
+                      gridsize=55, mincnt=1, bins="log")
+    axes[0, 1].set(xlabel="10 m wind speed (m/s)", ylabel="Wind-wave fraction",
+                   title="Wind-wave fraction versus wind speed")
+    selected = np.isfinite(data["shts_m"]) & np.isfinite(data["swh_m"])
+    axes[1, 0].hexbin(data["shts_m"][selected], data["swh_m"][selected],
+                      gridsize=55, mincnt=1, bins="log")
+    axes[1, 0].set(xlabel="Swell Hs (m)", ylabel="Combined Hs (m)",
+                   title="Combined Hs versus swell Hs")
+    axes[1, 1].hist(data["energy_residual_m2"][np.isfinite(data["energy_residual_m2"])],
+                    bins=80, color="#0072b2")
+    axes[1, 1].axvline(0, color="black", linestyle="--")
+    axes[1, 1].set(xlabel="Energy residual (m²)", ylabel="Hours",
+                   title="Distribution of energy residual")
+    figure.savefig(output_dir / "swell_contribution.png", dpi=200)
+    plt.close(figure)
+
+
+def plot_extreme_values(results_dir: Path, output_dir: Path) -> None:
+    path = results_dir / "wave_height_comparison.csv"
+    if not path.is_file():
+        return
+    with path.open(newline="", encoding="utf-8") as handle:
+        fields = set(csv.DictReader(handle).fieldnames or ())
+    if not {"valid_time", "swh_m", "shww_m", "shts_m"} <= fields:
+        return
+    rows = read_csv_rows(path, {
+        "valid_time", "swh_m", "shww_m", "shts_m",
+    })
+    timestamps = [_timestamp(row) for row in rows]
+    data = {column: _finite_column(rows, path, column) for column in (
+        "swh_m", "shww_m", "shts_m",
+    )}
+    years = sorted({stamp.year for stamp in timestamps})
+    annual_max = {
+        column: [
+            max([
+                values[i] for i, stamp in enumerate(timestamps)
+                if stamp.year == year and np.isfinite(values[i])
+            ], default=np.nan)
+            for year in years
+        ]
+        for column, values in data.items()
+    }
+    figure, axes = plt.subplots(2, 2, figsize=(13, 9), constrained_layout=True)
+    axes[0, 0].plot(years, annual_max["swh_m"], marker="o", label="Combined Hs")
+    axes[0, 0].plot(years, annual_max["shww_m"], marker="o", label="Wind-wave Hs")
+    axes[0, 0].set(title="Annual maximum significant wave height", xlabel="Year",
+                   ylabel="Hs (m)")
+    axes[0, 0].legend()
+    monthly_path = results_dir / "monthly_summary.csv"
+    if monthly_path.is_file():
+        monthly = read_csv_rows(monthly_path, {
+            "year", "mean_maximum_individual_wave_height_m",
+        })
+        max_individual = [
+            max([
+                float(row["mean_maximum_individual_wave_height_m"])
+                for row in monthly if int(row["year"]) == year
+                and row["mean_maximum_individual_wave_height_m"]
+            ], default=np.nan)
+            for year in years
+        ]
+        axes[0, 1].plot(years, max_individual, marker="o", color="#d55e00")
+        axes[0, 1].set(title="Annual maximum individual-wave estimate",
+                       xlabel="Year", ylabel="Height (m)")
+    for column, label, axis in (
+        ("swh_m", "Combined Hs", axes[1, 0]),
+        ("shww_m", "Wind-wave Hs", axes[1, 1]),
+    ):
+        for percentile, color in ((95, "#0072b2"), (99, "#d55e00")):
+            values = [np.nanpercentile([
+                data[column][i] for i, stamp in enumerate(timestamps)
+                if stamp.year == year and np.isfinite(data[column][i])
+            ], percentile) for year in years]
+            axis.plot(years, values, marker=".", label=f"{percentile}th percentile",
+                      color=color)
+        axis.set(title=f"Annual {label} percentiles", xlabel="Year",
+                 ylabel="Hs (m)")
+        axis.legend()
+    figure.savefig(output_dir / "wave_extreme_values.png", dpi=200)
+    plt.close(figure)
+
+    figure, axis = plt.subplots(figsize=(9, 6), constrained_layout=True)
+    for season, months, color in (
+        ("Winter", (12, 1, 2), "#0072b2"),
+        ("Spring", (3, 4, 5), "#009e73"),
+        ("Summer", (6, 7, 8), "#d55e00"),
+        ("Autumn", (9, 10, 11), "#cc79a7"),
+    ):
+        values = [data["swh_m"][i] for i, stamp in enumerate(timestamps)
+                  if stamp.month in months and np.isfinite(data["swh_m"][i])]
+        values.sort()
+        exceedance = 1 - np.arange(1, len(values) + 1) / len(values)
+        axis.step(values, exceedance, where="post", label=season, color=color)
+    axis.set(xlabel="Combined Hs (m)", ylabel="Exceedance probability",
+             yscale="log", ylim=(1e-5, 1), title="Seasonal Hs exceedance curves")
+    axis.grid(alpha=0.2)
+    axis.legend()
+    figure.savefig(output_dir / "seasonal_wave_exceedance.png", dpi=200)
+    plt.close(figure)
+
+
+def plot_coverage_data_quality(
+    results_dir: Path, output_dir: Path
+) -> None:
+    path = results_dir / "wave_variable_coverage.csv"
+    if not path.is_file():
+        return
+    rows = read_csv_rows(path, {"month", "source", "coverage"})
+    months = sorted({row["month"] for row in rows})
+    sources = list(dict.fromkeys(row["source"] for row in rows))
+    matrix = np.full((len(sources), len(months)), np.nan)
+    for row in rows:
+        matrix[sources.index(row["source"]), months.index(row["month"])] = (
+            numeric(row["coverage"], path, "coverage")
+        )
+    figure, axis = plt.subplots(figsize=(15, 6), constrained_layout=True)
+    image = axis.imshow(matrix, aspect="auto", cmap="cividis", vmin=0, vmax=1)
+    ticks = [i for i, month in enumerate(months) if month.endswith("-01")]
+    axis.set_xticks(ticks, [months[i][:4] for i in ticks], rotation=45)
+    axis.set_yticks(range(len(sources)), sources)
+    axis.set(xlabel="Year", title="Monthly finite-data coverage")
+    figure.colorbar(image, ax=axis, label="Fraction of hours with data")
+    figure.savefig(output_dir / "coverage_data_quality.png", dpi=200)
+    plt.close(figure)
+
+
+def plot_extended_analysis(results_dir: Path, output_dir: Path) -> None:
+    """Create the seven grouped wave-analysis figure families."""
+    plot_workability_retention_map(results_dir, output_dir)
+    plot_temporal_seasonal_climatology(results_dir, output_dir)
+    plot_wind_wave_coupling(results_dir, output_dir)
+    plot_direction_relationships(results_dir, output_dir)
+    plot_swell_contribution(results_dir, output_dir)
+    plot_extreme_values(results_dir, output_dir)
+    plot_coverage_data_quality(results_dir, output_dir)
+
+
 def plot_results(results_dir: Path, output_dir: Path) -> None:
     metadata_path = results_dir / "metadata.json"
     if not metadata_path.is_file():
@@ -667,6 +1369,8 @@ def plot_results(results_dir: Path, output_dir: Path) -> None:
     plot_additional_metrics(results_dir, output_dir)
     plot_wave_height_comparison(results_dir, output_dir)
     plot_three_way_height_comparison(results_dir, output_dir)
+    plot_hs_difference_peak_period(results_dir, output_dir)
+    plot_hs_tp_difference(results_dir, output_dir)
     plot_direction_rose(results_dir, output_dir)
     plot_height_cdf(results_dir, output_dir)
     plot_partition_diagnostics(results_dir, output_dir)
@@ -674,6 +1378,7 @@ def plot_results(results_dir: Path, output_dir: Path) -> None:
     plot_variable_coverage(results_dir, output_dir)
     plot_jonswap_fits(results_dir, output_dir)
     plot_jonswap_constructed(results_dir, output_dir)
+    plot_extended_analysis(results_dir, output_dir)
     print(f"Plots written to {output_dir.resolve()}")
 
 
@@ -838,6 +1543,96 @@ def run_self_tests() -> None:
             np.testing.assert_array_equal(period_edges, [0, 2])
             np.testing.assert_allclose(matrix[:, 0], [0.25, 0.75])
 
+        def test_difference_matrix_signed_bins_and_normalization(self):
+            rows = [
+                {"swh_minus_shww_m": "-0.11", "peak_period_s": "5.1"},
+                {"swh_minus_shww_m": "0", "peak_period_s": "5.2"},
+                {"swh_minus_shww_m": "0.09", "peak_period_s": "5.3"},
+                {"swh_minus_shww_m": "0.11", "peak_period_s": "5.75"},
+            ]
+            difference_edges, period_edges, matrix, count = (
+                difference_peak_period_matrix(rows, Path("difference.csv"))
+            )
+            centers = (difference_edges[:-1] + difference_edges[1:]) / 2
+            zero_index = int(np.argmin(np.abs(centers)))
+            self.assertLess(difference_edges[0], 0)
+            self.assertGreater(difference_edges[-1], 0)
+            self.assertEqual(count, 4)
+            self.assertEqual(matrix.shape, (
+                difference_edges.size - 1, period_edges.size - 1
+            ))
+            self.assertEqual(np.count_nonzero(matrix), 4)
+            self.assertAlmostEqual(matrix[zero_index, 0], 0.25)
+            self.assertAlmostEqual(matrix.sum(), 1.0)
+
+        def test_difference_plot_skips_missing_optional_data(self):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                output_dir = root / "plots"
+                output_dir.mkdir()
+                plot_hs_difference_peak_period(root, output_dir)
+                self.assertFalse(list(output_dir.iterdir()))
+
+        def test_difference_plot_rejects_invalid_present_data(self):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                output_dir = root / "plots"
+                output_dir.mkdir()
+                with (root / "wave_state_data.csv").open(
+                    "w", newline="", encoding="utf-8"
+                ) as handle:
+                    writer = csv.DictWriter(
+                        handle,
+                        fieldnames=["swh_minus_shww_m", "peak_period_s"],
+                    )
+                    writer.writeheader()
+                    writer.writerow({
+                        "swh_minus_shww_m": "not-a-number",
+                        "peak_period_s": "5",
+                    })
+                with self.assertRaises(ValueError):
+                    plot_hs_difference_peak_period(root, output_dir)
+
+        def test_difference_plot_creates_png(self):
+            with tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                output_dir = root / "plots"
+                output_dir.mkdir()
+                with (root / "wave_state_data.csv").open(
+                    "w", newline="", encoding="utf-8"
+                ) as handle:
+                    writer = csv.DictWriter(
+                        handle,
+                        fieldnames=[
+                            "valid_time", "swh_minus_shww_m", "peak_period_s"
+                        ],
+                    )
+                    writer.writeheader()
+                    writer.writerows([
+                        {
+                            "valid_time": "2006-01-01T00:00",
+                            "swh_minus_shww_m": "-0.1",
+                            "peak_period_s": "5",
+                        },
+                        {
+                            "valid_time": "2023-12-31T23:00",
+                            "swh_minus_shww_m": "0.0",
+                            "peak_period_s": "5.25",
+                        },
+                        {
+                            "valid_time": "2023-12-31T23:00",
+                            "swh_minus_shww_m": "0.1",
+                            "peak_period_s": "5.5",
+                        },
+                    ])
+                plot_hs_difference_peak_period(root, output_dir)
+                self.assertGreater(
+                    (output_dir /
+                     "hs_difference_peak_period_joint_probability.png")
+                    .stat().st_size,
+                    0,
+                )
+
         def test_plot_all_saved_figures(self):
             results_dir = DEFAULT_RESULTS
             with tempfile.TemporaryDirectory() as temporary:
@@ -849,6 +1644,8 @@ def run_self_tests() -> None:
                     "additional_metric_distributions.png",
                     "wave_height_comparison.png",
                     "wave_height_three_way_comparison.png",
+                    "hs_difference_peak_period_joint_probability.png",
+                    "hs_tp_mean_difference.png",
                     "wind_direction_rose.png",
                 }
                 self.assertEqual(

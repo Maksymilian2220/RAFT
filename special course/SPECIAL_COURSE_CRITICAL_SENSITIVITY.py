@@ -36,7 +36,7 @@ def critical_case_indices(summary_path, count=5):
 
 
 def main():
-    summary_path = OUTPUT_DIR / "plot_case_summary.csv"
+    summary_path = OUTPUT_DIR / "data" / "case_summary.csv"
     if not summary_path.exists():
         raise FileNotFoundError(
             "Run SPECIAL_COURSE.py first; missing: " + str(summary_path)
@@ -57,7 +57,7 @@ def main():
         probabilities,
         OUTPUT_DIR,
         indices,
-        "sensitivity_wave_direction_critical",
+        "critical_cases", selection_name="Highest response",
     )
 
 

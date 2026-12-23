@@ -261,7 +261,9 @@ class Model():
         # TODO: add printing of summary info here - mass, stiffnesses, etc
 
     
-    def analyzeCases(self, display=0, meshDir=os.path.join(os.getcwd(),'BEM'), RAO_plot=False):
+    def analyzeCases(
+            self, display=0, meshDir=os.path.join(os.getcwd(),'BEM'),
+            RAO_plot=False, progress=False):
         '''This runs through all the specified load cases, building a dictionary of results.'''
         
         nCases = len(self.design['cases']['data'])
@@ -302,7 +304,16 @@ class Model():
         
             
         # loop through each case
-        for iCase in range(nCases):
+        case_indices = range(nCases)
+        if progress:
+            from tqdm.auto import tqdm
+            case_indices = tqdm(
+                case_indices,
+                total=nCases,
+                desc="RAFT cases",
+                unit="case",
+            )
+        for iCase in case_indices:
         
             if display > 0:
                 print(f"\n--------------------- Running Case {iCase+1} ----------------------")

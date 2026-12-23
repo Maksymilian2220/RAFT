@@ -74,6 +74,30 @@ flowchart TD
 
 Each arrow should produce a saved file or table. Avoid relying on values that exist only in an interactive Python session.
 
+### Special-course bin-width sensitivity
+
+The special-course RAFT analysis can test whether its Hs/Tp discretization is
+fine enough without changing the normal run:
+
+```powershell
+python examples/SPECIAL_COURSE_BINNING_SENSITIVITY.py
+```
+
+The study reads the retained event raster used by
+`examples/SPECIAL_COURSE.py`, aggregates its event counts into 1 m / 1 s,
+0.5 m / 0.5 s, and native 0.25 m / 0.25 s bins, and runs the same RAFT model
+for every grid. Results are written to
+`results/special_course_binning_sensitivity/binning_sensitivity.csv`.
+`weighted_*` columns are probability-weighted response RMS values across
+environmental cases; `max_*` columns show the largest individual case
+response. The `weighted_hs_center_error_m` and
+`weighted_tp_center_error_s` columns quantify the state-space quantization
+introduced by each grid. Add or replace resolutions with, for example,
+`--bins 1,1 0.5,0.5 0.25,0.25`.
+The `weighted_*_relative_to_finest_pct` columns compare each response metric
+with the finest grid requested; use these changes to decide when further
+refinement is negligible for the study objective.
+
 ## 4. What Calls What Inside RAFT
 
 This section describes the current RAFT execution path. It is important to distinguish the RAFT solver from the course-specific processing that will be added around it.

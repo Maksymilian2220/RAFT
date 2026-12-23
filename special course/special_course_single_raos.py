@@ -580,7 +580,7 @@ def run(
 
     model = raft.Model(design)
     model.analyzeUnloaded()
-    model.analyzeCases(display=display)
+    model.analyzeCases(display=display, progress=True)
     return model
 
 
@@ -688,6 +688,15 @@ def main() -> None:
     print(f"Saved separate RAO plots to {args.rao_plot}")
     print(f"Saved all RAFT channels to {args.channel_output}")
     print(f"Saved separate channel plots to {args.channel_plot}")
+    print("Nacelle motion and acceleration channels included:")
+    for channel in (
+        "nacelle_surge_RA", "nacelle_sway_RA", "nacelle_heave_RA",
+        "nacelle_roll_RA", "nacelle_pitch_RA", "nacelle_yaw_RA",
+        "nacelle_surge_accel_RA", "nacelle_sway_accel_RA",
+        "nacelle_heave_accel_RA", "nacelle_roll_accel_RA",
+        "nacelle_pitch_accel_RA", "nacelle_yaw_accel_RA",
+    ):
+        print(f"  - {channel}")
 
 
 if __name__ == "__main__":

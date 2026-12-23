@@ -16,9 +16,10 @@ from pathlib import Path
  
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
+DATA_DIR_NAME = "data"
 YAML = REPO_ROOT / "designs" / "VolturnUS-S.yaml"
 WAVE_DISTRIBUTION = (
-    REPO_ROOT / "Pre_Processing" / "wave_results_2006_2020"
+    REPO_ROOT / "Pre_Processing" / "wave_results_2006_2025"
     / "raft_event_raster.csv"
 )
 STEADY_WIND_SPEED = 10.0
@@ -28,6 +29,30 @@ SENSITIVITY_WAVE_HEADINGS = (0.0, 15.0, 30.0, 45.0, 60.0)
 KEYS_DEFAULT = ["wind_speed", "wind_heading", "turbulence", "turbine_status",
                 "yaw_misalign", "wave_spectrum", "wave_period", "wave_height",
                 "wave_heading"]  # check against the header of YOUR yaml
+NACELLE_MOTION_CHANNELS = (
+    "nacelle_surge_RA", "nacelle_sway_RA", "nacelle_heave_RA",
+    "nacelle_roll_RA", "nacelle_pitch_RA", "nacelle_yaw_RA",
+)
+NACELLE_ACCELERATION_CHANNELS = (
+    "nacelle_surge_accel_RA", "nacelle_sway_accel_RA",
+    "nacelle_heave_accel_RA", "nacelle_roll_accel_RA",
+    "nacelle_pitch_accel_RA", "nacelle_yaw_accel_RA",
+)
+
+
+def channel_rms(values):
+    """Return the RMS represented by a complex frequency-domain response."""
+    values = np.asarray(values, dtype=complex).squeeze()
+    return float(np.sqrt(0.5 * np.sum(np.abs(values) ** 2)))
+
+
+def nacelle_summary_values(case_metrics):
+    values = {}
+    for channel in NACELLE_MOTION_CHANNELS + NACELLE_ACCELERATION_CHANNELS:
+        values[channel.replace("_RA", "_rms")] = channel_rms(
+            case_metrics[channel][0]
+        )
+    return values
 
 
 def load_design(path=YAML):
@@ -38,7 +63,7 @@ def load_design(path=YAML):
 def run(design, display=1):
     model = raft.Model(design)
     model.analyzeUnloaded()
-    model.analyzeCases(display=display)
+    model.analyzeCases(display=display, progress=True)
     return model
  
  
@@ -88,7 +113,7 @@ def wave_distribution_to_cases(
 
 def save_natural_frequencies(model, output_dir):
     """Solve and save the linearized system natural frequencies and periods."""
-    output_dir = Path(output_dir)
+    output_dir = Path(output_dir) / DATA_DIR_NAME
     output_dir.mkdir(parents=True, exist_ok=True)
     frequencies_hz, modes = model.solveEigen(display=0)
     frequencies_hz = np.real(np.asarray(frequencies_hz, dtype=float))
@@ -122,7 +147,7 @@ def save_natural_frequencies(model, output_dir):
 
 def save_plot_data(model, cases, probabilities, output_dir):
     """Save all frequency-domain data required by the plotting script."""
-    output_dir = Path(output_dir)
+    output_dir = Path(output_dir) / DATA_DIR_NAME
     output_dir.mkdir(parents=True, exist_ok=True)
     frequencies_rad = np.asarray(model.results["freq_rad"], dtype=float)
     frequencies_hz = frequencies_rad / (2.0 * np.pi)
@@ -136,14 +161,30 @@ def save_plot_data(model, cases, probabilities, output_dir):
         ("pitch_RA", True),
         ("yaw_RA", True),
         ("nacelle_surge_RA", False),
+        ("nacelle_sway_RA", False),
+        ("nacelle_heave_RA", False),
+        ("nacelle_roll_RA", True),
+        ("nacelle_pitch_RA", True),
+        ("nacelle_yaw_RA", True),
+        ("nacelle_surge_accel_RA", False),
+        ("nacelle_sway_accel_RA", False),
+        ("nacelle_heave_accel_RA", False),
+        ("nacelle_roll_accel_RA", True),
+        ("nacelle_pitch_accel_RA", True),
+        ("nacelle_yaw_accel_RA", True),
     )
     psd_names = ("heave_PSD", "pitch_PSD", "surge_PSD", "yaw_PSD")
     summary_names = (
         "surge_std", "sway_std", "heave_std", "roll_std", "pitch_std",
         "yaw_std",
     )
+    nacelle_summary_names = [
+        channel.replace("_RA", "_rms")
+        for channel in NACELLE_MOTION_CHANNELS
+        + NACELLE_ACCELERATION_CHANNELS
+    ]
 
-    with (output_dir / "plot_frequency_data.csv").open(
+    with (output_dir / "frequency_response.csv").open(
             "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow([
@@ -151,6 +192,11 @@ def save_plot_data(model, cases, probabilities, output_dir):
             "frequency_hz", *psd_names,
             "surge_rao", "sway_rao", "heave_rao", "roll_rao",
             "pitch_rao", "yaw_rao", "nacelle_surge_rao",
+            "nacelle_sway_rao", "nacelle_heave_rao", "nacelle_roll_rao",
+            "nacelle_pitch_rao", "nacelle_yaw_rao",
+            "nacelle_surge_accel_rao", "nacelle_sway_accel_rao",
+            "nacelle_heave_accel_rao", "nacelle_roll_accel_rao",
+            "nacelle_pitch_accel_rao", "nacelle_yaw_accel_rao",
         ])
         for case_index, case in enumerate(cases):
             case_metrics = metrics[case_index][0]
@@ -190,12 +236,12 @@ def save_plot_data(model, cases, probabilities, output_dir):
                     *(response[frequency_index] for response in responses),
                 ])
 
-    with (output_dir / "plot_case_summary.csv").open(
+    with (output_dir / "case_summary.csv").open(
             "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow([
             "case_index", "probability", "wave_height_m", "wave_period_s",
-            *summary_names,
+            *summary_names, *nacelle_summary_names,
         ])
         for case_index, case in enumerate(cases):
             case_metrics = metrics[case_index][0]
@@ -206,17 +252,103 @@ def save_plot_data(model, cases, probabilities, output_dir):
                 case[6],
                 *(float(np.asarray(case_metrics[name]).squeeze())
                   for name in summary_names),
+                *(nacelle_summary_values(case_metrics)[name]
+                  for name in nacelle_summary_names),
             ])
 
-    print(f"Saved plotting data to {output_dir / 'plot_frequency_data.csv'}")
-    print(f"Saved case summary to {output_dir / 'plot_case_summary.csv'}")
+    print(f"Saved plotting data to {output_dir / 'frequency_response.csv'}")
+    print(f"Saved case summary to {output_dir / 'case_summary.csv'}")
+
+
+def save_all_case_channels(model, output_dir):
+    """Save every numeric frequency-domain channel for every ERA5 case."""
+    output_dir = Path(output_dir) / DATA_DIR_NAME
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / "all_frequency_channels.csv"
+    frequencies_rad = np.asarray(model.results["freq_rad"], dtype=float)
+    frequencies_hz = frequencies_rad / (2.0 * np.pi)
+    frequency_count = len(frequencies_rad)
+    fields = [
+        "case_index", "channel", "component_index", "frequency_index",
+        "frequency_rad_s", "frequency_hz", "period_s", "value_real",
+        "value_imag", "value_amplitude", "value_phase_deg",
+    ]
+
+    def write_value(writer, case_index, channel, component_index, value,
+                        frequency_index=None):
+        complex_value = complex(value)
+        if frequency_index is None:
+                omega = frequency_hz_value = period = ""
+                frequency_value = ""
+        else:
+                omega = frequencies_rad[frequency_index]
+                frequency_hz_value = frequencies_hz[frequency_index]
+                period = 1.0 / frequency_hz_value
+                frequency_value = frequency_index
+        writer.writerow({
+                "case_index": case_index,
+                "channel": channel,
+                "component_index": component_index,
+                "frequency_index": frequency_value,
+                "frequency_rad_s": omega,
+                "frequency_hz": frequency_hz_value,
+                "period_s": period,
+                "value_real": complex_value.real,
+                "value_imag": complex_value.imag,
+                "value_amplitude": abs(complex_value),
+                "value_phase_deg": np.angle(complex_value, deg=True),
+        })
+
+    with path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for case_index, case_results in enumerate(
+                    model.results["case_metrics"].values(), start=1):
+                metrics = case_results[0]
+                for channel, raw_values in sorted(metrics.items()):
+                    values = np.asarray(raw_values)
+                    if not np.issubdtype(values.dtype, np.number):
+                        continue
+                    if values.ndim == 0:
+                        write_value(writer, case_index, channel, "", values.item())
+                        continue
+                    frequency_axis = -1
+                    if (values.shape[-1] != frequency_count
+                            and values.shape[0] == frequency_count):
+                        frequency_axis = 0
+                    if values.shape[frequency_axis] != frequency_count:
+                        for component_index, value in enumerate(values.flat):
+                            write_value(
+                                writer, case_index, channel, component_index, value
+                            )
+                        continue
+                    values_by_frequency = np.moveaxis(values, frequency_axis, -1)
+                    component_shape = values_by_frequency.shape[:-1]
+                    for component_index in np.ndindex(component_shape or (1,)):
+                        if component_shape:
+                            component_values = values_by_frequency[component_index]
+                            label = ",".join(str(i) for i in component_index)
+                        else:
+                            component_values = values_by_frequency
+                            label = ""
+                        for frequency_index, value in enumerate(component_values):
+                            write_value(
+                                writer, case_index, channel, label, value,
+                                frequency_index,
+                            )
+    print(f"Saved all case channels to {path}")
 
 
 def run_wave_direction_sensitivity(
         design, cases, probabilities, output_dir, case_indices,
-        folder_name, headings=SENSITIVITY_WAVE_HEADINGS):
+        folder_name, headings=SENSITIVITY_WAVE_HEADINGS,
+        selection_name=None):
     """Run selected cases at several wave headings."""
-    output_dir = Path(output_dir) / folder_name
+    selection_name = selection_name or folder_name.replace("_", " ")
+    output_dir = (
+        Path(output_dir) / DATA_DIR_NAME / "wave_heading_sensitivity"
+        / folder_name
+    )
     output_dir.mkdir(parents=True, exist_ok=True)
     probabilities = np.asarray(probabilities, dtype=float)
     case_indices = np.asarray(case_indices, dtype=int)
@@ -247,12 +379,17 @@ def run_wave_direction_sensitivity(
         ("pitch_std", "Pitch RMS (deg)"),
         ("yaw_std", "Yaw RMS (deg)"),
         ("AxRNA_std", "Nacelle longitudinal acceleration RMS (m/s²)"),
+        *(
+            (channel.replace("_RA", "_rms"), channel)
+            for channel in NACELLE_MOTION_CHANNELS
+            + NACELLE_ACCELERATION_CHANNELS
+        ),
     )
-    csv_path = output_dir / "wave_direction_sensitivity.csv"
+    csv_path = output_dir / "response_by_heading.csv"
     with csv_path.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow([
-            "case_rank", "original_case_index", "probability",
+            "selection_label", "original_case_index", "probability",
             "wave_height_m", "wave_period_s", "wave_heading_deg",
             *(name for name, _ in channel_specs),
         ])
@@ -261,10 +398,14 @@ def run_wave_direction_sensitivity(
             fowt_metrics = metrics[sensitivity_index][0]
             values = []
             for name, _ in channel_specs:
-                value = np.asarray(fowt_metrics[name]).squeeze()
-                values.append(float(np.ravel(value)[0]))
+                if name in nacelle_summary_values(fowt_metrics):
+                    value = nacelle_summary_values(fowt_metrics)[name]
+                else:
+                    value = np.asarray(fowt_metrics[name]).squeeze()
+                    value = float(np.ravel(value)[0])
+                values.append(value)
             writer.writerow([
-                rank,
+                f"{selection_name} case {rank}",
                 case_index + 1,
                 probabilities[case_index],
                 cases[case_index][7],
@@ -300,6 +441,13 @@ def step2_workability():
     np.save(output_dir / "case_probs.npy", probs)
     natural_frequencies_hz, _ = save_natural_frequencies(model, output_dir)
     save_plot_data(model, rows, probs, output_dir)
+    save_all_case_channels(model, output_dir)
+    exported_nacelle_channels = (
+        NACELLE_MOTION_CHANNELS + NACELLE_ACCELERATION_CHANNELS
+    )
+    print("Exported nacelle channels:")
+    for channel in exported_nacelle_channels:
+        print(f"  - {channel}")
     probabilities = np.asarray(probs, dtype=float)
     common_case_indices = np.argsort(probabilities)[::-1][:5]
     summary_names = (
@@ -318,11 +466,11 @@ def step2_workability():
     critical_case_indices = np.argsort(scores)[::-1][:5]
     run_wave_direction_sensitivity(
         design, rows, probs, output_dir, common_case_indices,
-        "sensitivity_wave_direction",
+        "common_cases", selection_name="Most probable",
     )
     run_wave_direction_sensitivity(
         design, rows, probs, output_dir, critical_case_indices,
-        "sensitivity_wave_direction_critical",
+        "critical_cases", selection_name="Highest response",
     )
     return model, probs
 
