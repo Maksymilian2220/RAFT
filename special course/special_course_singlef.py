@@ -383,7 +383,7 @@ def run(
 
     model = raft.Model(design)
     model.analyzeUnloaded()
-    model.analyzeCases(display=display)
+    model.analyzeCases(display=display, progress=True)
     result = extract_single_frequency(
         model,
         case_index=0,

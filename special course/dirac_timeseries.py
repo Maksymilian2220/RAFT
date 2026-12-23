@@ -367,7 +367,7 @@ def run(
     }
     model = raft.Model(design)
     model.analyzeUnloaded()
-    model.analyzeCases(display=display)
+    model.analyzeCases(display=display, progress=True)
     response = extract_regular_response(
         model, period=period, height=height, fowt_index=fowt_index
     )
