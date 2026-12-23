@@ -1,0 +1,22 @@
+metric,value
+wave_heading_deg,0.0
+input_hourly_observations,175320
+observations_with_valid_wave_data,175320
+observations_represented_by_retained_bins,149609
+observations_excluded_during_preprocessing,25711
+valid_wave_probability,0.8533481633584303
+unclassified_hours_per_year,1284.6700889801502
+workable_hours_per_year,4182.48528405202
+non_workable_hours_per_year,3292.84462696783
+hours_per_year_basis,8760.0
+nacelle_horizontal_limit_m_s2,0.04
+nacelle_vertical_limit_m_s2,0.05
+platform_low_frequency_horizontal_limit_m_s2,0.3924
+platform_low_frequency_band_low_hz,0.063
+platform_low_frequency_band_high_hz,1.0
+boat_landing_horizontal_limit_m_s2,0.3924
+boat_landing_vertical_limit_m_s2,0.49050000000000005
+boat_landing_x_m,0.0
+boat_landing_y_m,0.0
+boat_landing_z_m,0.0
+boat_landing_metric,platform-side point acceleration; CTV motion is not modeled

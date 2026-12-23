@@ -71,8 +71,8 @@ dev = ["pre-commit"]
 era5 = [
   "cdsapi",
   "netCDF4",
-  "pandas",
-  "pyarrow",
+  "pandas>=2.2,<3",
+  "pyarrow>=21,<22",
   "xarray",
 ]
 docs = [
