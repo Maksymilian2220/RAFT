@@ -504,7 +504,6 @@ of data, with entries corresponding to the different environmental cases.
         0:  # turbine 1 results
             surge_avg  # FOWT's global response results
             surge_std
-            surge_max
             surge_PSD
             sway_avg
             ...
@@ -513,13 +512,12 @@ of data, with entries corresponding to the different environmental cases.
             ...
             Tmoor_avg  # FOWT's mooring results
             Tmoor_std
-            ...
+            Tmoor_PSD
         1:  # turbine 2 results
             ...
         array_mooring:  # array-level mooring results
             Tmoor_avg
             Tmoor_std
-            Tmoor_max
             Tmoor_DEL
             Tmoor_PSD
 
