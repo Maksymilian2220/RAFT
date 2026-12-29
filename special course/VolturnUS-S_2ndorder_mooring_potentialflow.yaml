@@ -1187,7 +1187,7 @@ platform:
 
 mooring:
     water_depth: 200                                  # [m]       uniform water depth
-    moorMod: 1
+    moorMod: 0
     points:
         - name: line1_anchor
           type: fixed

@@ -1,0 +1,149 @@
+{
+  "rao_sha256": "546409d3fa95825746d237c711c5424b2aaae0b62ebd79bbb51d75afae51db89",
+  "mooring": {
+    "water_depth": 200,
+    "points": [
+      {
+        "name": "line1_anchor",
+        "type": "fixed",
+        "location": [
+          -837,
+          0.0,
+          -200.0
+        ],
+        "anchor_type": "drag_embedment"
+      },
+      {
+        "name": "line2_anchor",
+        "type": "fixed",
+        "location": [
+          418,
+          725,
+          -200.0
+        ],
+        "anchor_type": "drag_embedment"
+      },
+      {
+        "name": "line3_anchor",
+        "type": "fixed",
+        "location": [
+          418,
+          -725,
+          -200.0
+        ],
+        "anchor_type": "drag_embedment"
+      },
+      {
+        "name": "line1_vessel",
+        "type": "vessel",
+        "location": [
+          -58,
+          0.0,
+          -14.0
+        ]
+      },
+      {
+        "name": "line2_vessel",
+        "type": "vessel",
+        "location": [
+          29,
+          50,
+          -14.0
+        ]
+      },
+      {
+        "name": "line3_vessel",
+        "type": "vessel",
+        "location": [
+          29,
+          -50,
+          -14.0
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "name": "line1",
+        "endA": "line1_anchor",
+        "endB": "line1_vessel",
+        "type": "chain",
+        "length": 850
+      },
+      {
+        "name": "line2",
+        "endA": "line2_anchor",
+        "endB": "line2_vessel",
+        "type": "chain",
+        "length": 850
+      },
+      {
+        "name": "line3",
+        "endA": "line3_anchor",
+        "endB": "line3_vessel",
+        "type": "chain",
+        "length": 850
+      }
+    ],
+    "line_types": [
+      {
+        "name": "chain",
+        "diameter": 0.185,
+        "mass_density": 685.0,
+        "stiffness": 3270000000.0,
+        "breaking_load": "1e8",
+        "cost": 100.0,
+        "transverse_added_mass": 1.0,
+        "tangential_added_mass": 1.0,
+        "transverse_drag": 2.0,
+        "tangential_drag": 1.15
+      }
+    ],
+    "anchor_types": [
+      {
+        "name": "drag_embedment",
+        "mass": "1e3",
+        "cost": "1e4",
+        "max_vertical_load": 0.0,
+        "max_lateral_load": "1e5"
+      }
+    ],
+    "moorMod": 2,
+    "water_density": 1025.0
+  },
+  "settings": {
+    "min_freq": 0.01,
+    "max_freq": 0.4,
+    "XiStart": 0,
+    "nIter": 10,
+    "staticsMod": 0,
+    "forcingMod": 0
+  },
+  "cases": {
+    "keys": [
+      "wind_speed",
+      "wind_heading",
+      "turbulence",
+      "turbine_status",
+      "yaw_misalign",
+      "wave_spectrum",
+      "wave_period",
+      "wave_height",
+      "wave_heading",
+      "wave_gamma"
+    ],
+    "data": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        "parked",
+        0.0,
+        "JONSWAP",
+        16.0,
+        7.0,
+        0.0,
+        3.3
+      ]
+    ]
+  }
+}

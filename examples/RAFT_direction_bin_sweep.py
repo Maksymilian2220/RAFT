@@ -16,6 +16,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from mooring_settings import align_mooring
+
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DESIGN = REPO_ROOT / "designs" / "VolturnUS-S.yaml"
 DEFAULT_OUTPUT = REPO_ROOT / "results" / "raft_direction_bin_sweep"
@@ -80,28 +82,6 @@ def load_design(path: Path) -> dict:
     if not isinstance(design, dict):
         raise ValueError(f"Expected a YAML mapping in {path}")
     return design
-
-
-def align_mooring(design: dict) -> None:
-    """Enable dynamic MoorPy and align the mooring coefficients."""
-    mooring = design["mooring"]
-    mooring["moorMod"] = 2
-    mooring["water_density"] = 1025.0
-
-    line_types = mooring["line_types"]
-    if len(line_types) != 1:
-        raise ValueError(
-            "This sweep currently requires exactly one mooring line type"
-        )
-
-    line_type = line_types[0]
-    line_type["diameter"] = 0.185
-    line_type["mass_density"] = 685.0
-    line_type["stiffness"] = 3270e6
-    line_type["transverse_added_mass"] = 1.0
-    line_type["tangential_added_mass"] = 1.0
-    line_type["transverse_drag"] = 2.0
-    line_type["tangential_drag"] = 1.15
 
 
 def make_case_matrix(args: argparse.Namespace) -> list[dict]:

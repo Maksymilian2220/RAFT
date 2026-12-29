@@ -1,0 +1,342 @@
+{
+  "max_seeds_per_condition": 6,
+  "default_wind_speed_m_s": 17.1,
+  "raft_design": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\designs\\VolturnUS-S.yaml",
+  "raft_turbine_status": "parked (current singlef helper)",
+  "limitations": [
+    "RAFT parked mode does not reproduce OrcaFlex controller/aerodynamic loads or stochastic wind realizations.",
+    "Folder/file labels are not run-specific proof of OrcaFlex conditions.",
+    "Direction mapping and motion reference frames remain unverified."
+  ],
+  "cases": [
+    {
+      "case_id": "JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s",
+      "settings": {
+        "wave_height_m": 1.875,
+        "wave_period_s": 21.125,
+        "wave_heading_deg": 0.0,
+        "spectrum": "JONSWAP",
+        "gamma": 1.0,
+        "wind_speed_m_s": 17.1,
+        "spectrum_labels": [
+          "JONSWAP"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "CLI default; run-specific setting unverified"
+      },
+      "seed_count": 6,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_1.csv",
+          "sha256": "c031a598e4698364236e7e057ae9c127c7545dab61456f6fa82bedaff857968e"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_1.csv",
+          "sha256": "1f62dc3f92b75ab1de73dbeae73241460c19f814b81aa7ba3678222aec39760d"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_2.csv",
+          "sha256": "ad75578b85638c7036f7c435009333451a8062427a88c56a494ab454e4f2f15e"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_2.csv",
+          "sha256": "068b7efd3bf5e72e6f711b652916ddeb36bde32e8827f09af6c96ea4d4251b55"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_3.csv",
+          "sha256": "526bbdd458d866a6a336511897a42704e70fb9099a40290c900de709fa759005"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_3.csv",
+          "sha256": "0b3cceb41b188372cce44e7c6db1c43a1ccbff03891a917341397b1507366858"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_4.csv",
+          "sha256": "271bc59aeda8388f612fa438cbd149a731015c123cc66a2195adcda8ceca50a0"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_4.csv",
+          "sha256": "9a753a04223183eee23c51998c553589191698bbe3d6ba1fc6a93e7a8595da23"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_5.csv",
+          "sha256": "608781ec79ade7b77b32bc717b1b4f284c749726e64002eb5e521084ac721844"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_5.csv",
+          "sha256": "58f510a4a088b9912a67be28245ec939060bd4f093405ffb0ffa9d377bc88dbf"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\IEA15MW_Dir_Hs0_1.875m_Tp21.125s_6.csv",
+          "sha256": "af73bb9c07688ef9f239fa8cb9f2f403e388306e0a20955ed8f974435ec09e8b"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs1.875m_Tp21.125s\\VolTurnUS_Dir_Hs0_1.875m_Tp21.125s_6.csv",
+          "sha256": "29741ba88610df813c8c176d9746b7941ff76b2d18fda172b67f56428b205f79"
+        }
+      ]
+    },
+    {
+      "case_id": "JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s",
+      "settings": {
+        "wave_height_m": 2.375,
+        "wave_period_s": 18.875,
+        "wave_heading_deg": 0.0,
+        "spectrum": "JONSWAP",
+        "gamma": 1.0,
+        "wind_speed_m_s": 17.1,
+        "spectrum_labels": [
+          "JONSWAP"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "CLI default; run-specific setting unverified"
+      },
+      "seed_count": 6,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "08c3a1bc0146c76113ea27bc1f21f34ad36251738eb6951200637c194dc58504"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "af5c179174b1d00814c37f2f8ba9c9f4a549c200b94f4866b296a83d835f790d"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "7b7bbd9bc3e6899aef2f2d2bc2f8bb6a866c55a4b29fbcdacbda700ff1b7599a"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "32fa5bb8d6d7d117ae5a36f7bed3fa7b8b6ec9109d8d1a2c99e26ceb309e73da"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "f77b4222fb670ba6f1f694a29da3209a8148e5e37926cf71e448995cb97a6e9f"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "4c2b2c8f4298d5b56f8fc6eb8ab554c06074bb7d4dc0c70c51670a267c04556a"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_4.csv",
+          "sha256": "d3810cb4ceab3da1b693c87324b2a605b363879791081fc43408953e3debefd0"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_4.csv",
+          "sha256": "1729eb379ac0a0a1a7c3aa4326b18e8bbd409befa788a146c2de2b84dbe95d7f"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_5.csv",
+          "sha256": "e498f33f838751334dab73574b59feecf5506c29a2404cd7c8b15f6ed67138b1"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_5.csv",
+          "sha256": "695d774097075f4435e5b1938c2194a46b5b90f47d652ce33226a361f9903546"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\IEA15MW_Dir0_Hs2.375m_Tp18.875s_6.csv",
+          "sha256": "234ca36e2c18db6c00cf5fada6ce361bb984eb5cd5fed1ef374d39a4a4c2554b"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_6.csv",
+          "sha256": "5b71320e1cd2ec817971828b4a5aa035ee60c32fb48a74d98d9023e60b6804d3"
+        }
+      ]
+    },
+    {
+      "case_id": "JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s",
+      "settings": {
+        "wave_height_m": 2.375,
+        "wave_period_s": 18.875,
+        "wave_heading_deg": 30.0,
+        "spectrum": "JONSWAP",
+        "gamma": 1.0,
+        "wind_speed_m_s": 17.1,
+        "spectrum_labels": [
+          "JONSWAP"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "CLI default; run-specific setting unverified"
+      },
+      "seed_count": 3,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "b806d8a2053422c2e81eaad8714ddae281c3b3590124875d2e69b7e7ae7a3deb"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "87d61de43c9ec7663b8762eb590f3c1f1e4490d1d44355d155f0d5a33c190338"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "930e154f27cb910c466565b8138364528d0b4933dbf91457778cb3a333e7c4cf"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "83d21e0b451211ca010ef3d379903b5f10a8b8b80333fe9da3b681319036ca2e"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "27b98276c7d671d1a76ebf0f82e97fc22da083de2fb5bceb1dd736a16ef103ef"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "d889831c29c4af4785c653b607a5aeeb2a07f08cebfd116f654aba1aeb15db8d"
+        }
+      ]
+    },
+    {
+      "case_id": "Regular_Dir0_Hs0.5395_Tp16_no_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16",
+      "settings": {
+        "wave_height_m": 0.5395,
+        "wave_period_s": 16.0,
+        "wave_heading_deg": 0.0,
+        "spectrum": "regular",
+        "gamma": 3.3,
+        "wind_speed_m_s": 0.0,
+        "spectrum_labels": [
+          "regular"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "no-wind filename"
+      },
+      "seed_count": 1,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_nowind_01.csv",
+          "sha256": "a543f92716851bcfc105261359794968095f4ced224d669929f2951d7e9f8d01"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_nowind_01.csv",
+          "sha256": "4e2d706023f029d148d40b4482ccc2cb61ccf18b0bd026d588224069d7c9c5be"
+        }
+      ]
+    },
+    {
+      "case_id": "Regular_Dir0_Hs0.5395_Tp16_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16",
+      "settings": {
+        "wave_height_m": 0.5395,
+        "wave_period_s": 16.0,
+        "wave_heading_deg": 0.0,
+        "spectrum": "regular",
+        "gamma": 3.3,
+        "wind_speed_m_s": 17.1,
+        "spectrum_labels": [
+          "regular"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "CLI default; run-specific setting unverified"
+      },
+      "seed_count": 6,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_01.csv",
+          "sha256": "682c1ab758a4a5a143b354171cf33191f6b2aa020e6ec5a4c763f664b7d1db3d"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_01.csv",
+          "sha256": "4e861b2d0de359d53eec9871664d3fb89202514c0045c4b8e1a01f1b1ed6be13"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_02.csv",
+          "sha256": "b2aafb151e2f63a526c9d6679f93165891912ff1812269a0ed21d64f3979e71f"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_02.csv",
+          "sha256": "7a5f5678504f647c172da2aa36d9688320cafa5088bdc07bf03467c1e7e403a6"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_03.csv",
+          "sha256": "ae8ca86ed7a99375787d7ef51cf80b213c43a5d9c4d0539336819ddba0987ce3"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_03.csv",
+          "sha256": "d90351e431d0dc15204195f4c0fcdb882ba54f01cbda85e7ed49af65383e8955"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_04.csv",
+          "sha256": "12f98ba39f10ce6ec9a397041863f7580d1b6f2acaad4046c8559b1bf70579cc"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_04.csv",
+          "sha256": "216492f9c185c2fbc5d6939f4a694047b729598ef69c4206ac1f281b697d7d17"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_05.csv",
+          "sha256": "c912221397a1b0e86c617ddea27c9b55de5fb8f42ad077ac1a0e7386179db28d"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_05.csv",
+          "sha256": "051c498d5ce4655c37954d22123f1036aa4b2442b290b6d8010cba12e89bba03"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_06.csv",
+          "sha256": "388dcdfb6fc33109750f424239cf1348b75979bc85d1596a688dc8431a8bd08d"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_06.csv",
+          "sha256": "4cfbd14f67954a1067c2f66ad047c62658016cd059806176ddb469c65bbf41e0"
+        }
+      ]
+    },
+    {
+      "case_id": "Regular_Dir0_Hs2.125_Tp6.375_wind",
+      "folder": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs2.125_Tp6.375",
+      "settings": {
+        "wave_height_m": 2.125,
+        "wave_period_s": 6.375,
+        "wave_heading_deg": 0.0,
+        "spectrum": "PM",
+        "gamma": 1.0,
+        "wind_speed_m_s": 17.1,
+        "spectrum_labels": [
+          "regular",
+          "PM"
+        ],
+        "spectrum_label_conflict": true,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "CLI default; run-specific setting unverified"
+      },
+      "seed_count": 1,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": null,
+      "inputs": [
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs2.125_Tp6.375\\IEA15MW_VolturnUS_PM_Hs2.125_Tp6.375_01.csv",
+          "sha256": "4ca5e8e9f84d0f3dfc86052440f5ec286a0cff224b8a1aa433aa0b31935796ad"
+        },
+        {
+          "path": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs2.125_Tp6.375\\IEA15MW_VolturnUS_PM_Hs2.125_Tp6.375_floater_01.csv",
+          "sha256": "389c6a04a9b260795211658f8ec97899300564140ad33f87aa962e10f2318bc6"
+        }
+      ]
+    }
+  ]
+}

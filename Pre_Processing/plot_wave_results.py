@@ -996,8 +996,10 @@ def plot_temporal_seasonal_climatology(
                     "probability_of_all_valid_hours")
             for row in bin_rows
         ])
-        norm = LogNorm(vmin=max(float(positive[positive > 0].min()), 1e-8),
-                       vmax=float(positive.max()))
+        annual_norm = LogNorm(
+            vmin=max(float(positive[positive > 0].min()), 1e-8),
+            vmax=float(positive.max()),
+        )
         hs = sorted({float(row["hs_center_m"]) for row in bin_rows})
         tp = sorted({float(row["tp_center_s"]) for row in bin_rows})
 
@@ -1011,11 +1013,16 @@ def plot_temporal_seasonal_climatology(
             return matrix
 
         all_matrix = probability_matrix(bin_rows)
+        all_positive = all_matrix[all_matrix > 0]
+        all_years_norm = LogNorm(
+            vmin=max(float(all_positive.min()), 1e-8),
+            vmax=float(all_positive.max()),
+        )
         all_figure, all_axis = plt.subplots(figsize=(8, 6),
                                              constrained_layout=True)
         all_image = all_axis.imshow(
             all_matrix.T, origin="lower", aspect="auto",
-            cmap="turbo", norm=norm,
+            cmap="turbo", norm=all_years_norm,
         )
         all_axis.set(title="All years", xlabel="Hs bin", ylabel="Tp bin")
         all_figure.colorbar(all_image, ax=all_axis,
@@ -1029,7 +1036,7 @@ def plot_temporal_seasonal_climatology(
             selected = [row for row in bin_rows if int(row["year"]) == year]
             matrix = probability_matrix(selected)
             image = axis.imshow(matrix.T, origin="lower", aspect="auto",
-                                cmap="turbo", norm=norm)
+                                cmap="turbo", norm=annual_norm)
             axis.set(title=str(year), xlabel="Hs bin", ylabel="Tp bin")
         if image is not None:
             figure.colorbar(image, ax=list(axes),

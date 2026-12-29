@@ -1,0 +1,107 @@
+{
+  "max_seeds_per_condition": 6,
+  "default_wind_speed_m_s": 0.0,
+  "raft_design": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\designs\\VolturnUS-S.yaml",
+  "raft_turbine_status": "parked (current singlef helper)",
+  "raft_max_frequency_hz": 0.1,
+  "raft_frequency_step_hz": 0.001,
+  "reuse_existing_raft_reference": true,
+  "orcaflex_wave_load_description": "Standard Dir30 export set; assumed second-order drift enabled based on non-first-order folder. Per-run OrcaFlex settings not embedded/verified.",
+  "raft_mooring_alignment": {
+    "moorMod": 2,
+    "water_density_kg_m3": 1025.0,
+    "transverse_added_mass": 1.0,
+    "tangential_added_mass": 1.0,
+    "transverse_drag": 2.0,
+    "tangential_drag": 1.15,
+    "design_line_diameter_m_preserved": 0.333,
+    "note": "RAFT uses one line diameter; OrcaFlex separates structural OD and drag diameter."
+  },
+  "limitations": [
+    "RAFT parked mode does not reproduce OrcaFlex controller/aerodynamic loads or stochastic wind realizations.",
+    "Folder/file labels are not run-specific proof of OrcaFlex conditions.",
+    "Direction mapping and motion reference frames remain unverified."
+  ],
+  "cases": [
+    {
+      "case_id": "JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s_no_wind",
+      "folder": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s",
+      "settings": {
+        "wave_height_m": 2.375,
+        "wave_period_s": 18.875,
+        "wave_heading_deg": 30.0,
+        "spectrum": "JONSWAP",
+        "gamma": 1.0,
+        "wind_speed_m_s": 0.0,
+        "spectrum_labels": [
+          "JONSWAP"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "user-specified comparison wind speed"
+      },
+      "seed_count": 4,
+      "seed_limit": 6,
+      "missing_seed_families": {
+        "1": [
+          "Nacelle"
+        ],
+        "2": [
+          "Nacelle"
+        ],
+        "3": [
+          "Nacelle"
+        ]
+      },
+      "raft": {
+        "selected_frequency_hz": 0.053000000000000005,
+        "wave_amplitude_m": 0.14504454029763664,
+        "frequency_step_hz": 0.0010000000000000009,
+        "max_frequency_hz": 0.1,
+        "response_csv": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\second_order_wave_forces\\raft\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s_no_wind\\selected_response.csv",
+        "full_response_csv": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\second_order_wave_forces\\raft\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s_no_wind\\full_frequency_response.csv",
+        "spectrum_plot": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\second_order_wave_forces\\raft\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s_no_wind\\spectrum.png"
+      },
+      "raft_frequency_step_hz": 0.0010000000000000009,
+      "raft_max_frequency_hz": 0.1,
+      "inputs": [
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "b806d8a2053422c2e81eaad8714ddae281c3b3590124875d2e69b7e7ae7a3deb"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "87d61de43c9ec7663b8762eb590f3c1f1e4490d1d44355d155f0d5a33c190338"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "930e154f27cb910c466565b8138364528d0b4933dbf91457778cb3a333e7c4cf"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_2.csv",
+          "sha256": "83d21e0b451211ca010ef3d379903b5f10a8b8b80333fe9da3b681319036ca2e"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "27b98276c7d671d1a76ebf0f82e97fc22da083de2fb5bceb1dd736a16ef103ef"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_3.csv",
+          "sha256": "d889831c29c4af4785c653b607a5aeeb2a07f08cebfd116f654aba1aeb15db8d"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\IEA15MW_Dir30_Hs2.375m_Tp18.875s_4.csv",
+          "sha256": "ed9a1103a272d8fbaa8522afb9600f5e082d3101c6ec50d47354320e029b76dc"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\Nacelle_Dir30_Hs2.375m_Tp18.875s_4.csv",
+          "sha256": "17e75a6f8cfe2fa6cc64bc2f02daec42cc6502f7bce3508d10f3d4f14e74eafc"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir30_Hs2.375m_Tp18.875s\\VolTurnUS_Dir30_Hs2.375m_Tp18.875s_4.csv",
+          "sha256": "9f7bdb2dd84e785bad2d6001fd1986cf9e60f9f3e836f850089409a21f297b00"
+        }
+      ]
+    }
+  ]
+}

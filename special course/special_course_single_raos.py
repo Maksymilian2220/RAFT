@@ -7,6 +7,8 @@ Run from the repository root, for example:
 
 import argparse
 import csv
+import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -14,6 +16,8 @@ import numpy as np
 import raft
 import yaml
 import matplotlib.pyplot as plt
+
+from mooring_settings import align_mooring_coefficients
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -263,6 +267,15 @@ def save_rao_csv(
                         ),
                     }
                 )
+    provenance = {
+        "rao_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        "mooring": model.design["mooring"],
+        "settings": model.design["settings"],
+        "cases": model.design["cases"],
+    }
+    path.with_suffix(".manifest.json").write_text(
+        json.dumps(provenance, indent=2), encoding="utf-8"
+    )
 
 
 def save_rao_plot(
@@ -553,17 +566,24 @@ def run(
     gamma: float = GAMMA,
     fowt_index: int = 0,
     display: int = 1,
+    min_freq: float = MIN_FREQ,
+    max_freq: float = MAX_FREQ,
+    moor_mod: int = 2,
 ) -> raft.Model:
     """Run RAFT and return the analyzed model."""
-    if MIN_FREQ <= 0.0:
-        raise ValueError("MIN_FREQ must be positive.")
-    if MAX_FREQ < MIN_FREQ:
-        raise ValueError("MAX_FREQ must be greater than or equal to MIN_FREQ.")
+    if min_freq <= 0.0:
+        raise ValueError("min_freq must be positive.")
+    if max_freq < min_freq:
+        raise ValueError("max_freq must be greater than or equal to min_freq.")
+    if not min_freq <= 1.0 / period <= max_freq:
+        raise ValueError("The JONSWAP peak frequency must be inside the grid.")
 
     design = load_design(design_path)
+    align_mooring_coefficients(design, moor_mod=moor_mod)
+
     design.setdefault("settings", {})
-    design["settings"]["min_freq"] = MIN_FREQ
-    design["settings"]["max_freq"] = MAX_FREQ
+    design["settings"]["min_freq"] = min_freq
+    design["settings"]["max_freq"] = max_freq
     design["cases"] = {
         "keys": CASE_KEYS,
         "data": [
@@ -609,6 +629,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wind-speed", type=float, default=0.0)
     parser.add_argument("--turbulence", type=float, default=0.0)
     parser.add_argument("--gamma", type=float, default=GAMMA)
+    parser.add_argument(
+        "--min-freq", type=float, default=MIN_FREQ,
+        help="Frequency spacing and lower cutoff [Hz].",
+    )
+    parser.add_argument(
+        "--max-freq", type=float, default=MAX_FREQ,
+        help="Upper frequency cutoff [Hz].",
+    )
+    parser.add_argument(
+        "--moor-mod", type=int, choices=(0, 1, 2), default=2,
+        help="MoorPy mode: 0/1 quasi-static, 2 dynamic lumped-mass.",
+    )
     parser.add_argument("--fowt-index", type=int, default=0)
     parser.add_argument("--rao-output", type=Path, default=DEFAULT_RAO_OUTPUT)
     parser.add_argument("--rao-plot", type=Path, default=DEFAULT_RAO_PLOT_DIR)
@@ -659,6 +691,9 @@ def main() -> None:
         gamma=args.gamma,
         fowt_index=args.fowt_index,
         display=0 if args.quiet else 1,
+        min_freq=args.min_freq,
+        max_freq=args.max_freq,
+        moor_mod=args.moor_mod,
     )
     save_rao_csv(
         model,

@@ -1,0 +1,64 @@
+{
+  "period_s": 16.0,
+  "frequency_hz": 0.0625,
+  "raft_case": {
+    "design_file": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\designs\\VolturnUS-S_OrcaFlex.yaml",
+    "wave_spectrum": "JONSWAP",
+    "Hs_m": 7.0,
+    "Tp_s": 16.0,
+    "gamma": 30.0,
+    "wave_heading_deg": 0,
+    "wind_speed_m_s": 0,
+    "turbulence": 0,
+    "turbine_status": "parked",
+    "selected_frequency_hz": 0.0625,
+    "selected_wave_amplitude_m": 0.6031471981201244
+  },
+  "orcaflex_wave_height_label_m": 0.5395,
+  "orcaflex_measured_wave_channel": "Sea surface Z",
+  "orcaflex_time_start_s": 0.0,
+  "orcaflex_time_end_s": 600.0,
+  "orcaflex_sample_count": 6001,
+  "orcaflex_sample_interval_s": 0.10000000000002274,
+  "summary_window_cycles": 10,
+  "window_sensitivity_cycles": [
+    5,
+    10,
+    20,
+    30,
+    37
+  ],
+  "channel_sets": {
+    "Dynamic": [
+      "Dynamic x",
+      "Dynamic y",
+      "Dynamic z",
+      "Dynamic Rx",
+      "Dynamic Ry",
+      "Dynamic Rz"
+    ],
+    "Primary WF": [
+      "Primary WF surge",
+      "Primary WF sway",
+      "Primary WF heave",
+      "Primary WF roll",
+      "Primary WF pitch",
+      "Primary WF yaw"
+    ]
+  },
+  "limitations": [
+    "OrcaFlex wave direction versus RAFT global +X convention is unverified.",
+    "Only OrcaFlex Primary WF is plotted; its frame, origin, and filtering are unverified.",
+    "Sea surface Z is used as the wave reference, but its location/definition is not independently verified.",
+    "Mean offsets are reported separately and are not assumed to share the RAFT equilibrium reference.",
+    "RAFT is a linear JONSWAP response sampled at 16 s and scaled to the measured OrcaFlex wave amplitude.",
+    "OrcaFlex second-order drift loads are enabled; Primary WF is a wave-frequency response, not proof of a first-order-only model."
+  ],
+  "source_sha256": {
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\designs\\VolturnUS-S_OrcaFlex.yaml": "dee7e7d2977925db94fac11b98acf5ddc841a1e9cdb9a097434b2eabdf122da4",
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_floater_01.csv": "4e861b2d0de359d53eec9871664d3fb89202514c0045c4b8e1a01f1b1ed6be13",
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Regular_Dir0_Hs0.5395_Tp16\\IEA15MW_VolturnUS_regular_Hs0.5395_Tp16_01.csv": "682c1ab758a4a5a143b354171cf33191f6b2aa020e6ec5a4c763f664b7d1db3d",
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Comparison\\raft_single_frequency_response.csv": "96be3ba976c48e5a6150923d5ff09c8b37f648e46b0d62e6c03e88cbf461a8a1",
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\Comparison\\raft_full_frequency_response.csv": "305ec46eaae3142766e6d03338d2b1349140528a7ece078de2d9b9010c4f5ec9"
+  }
+}

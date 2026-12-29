@@ -14,10 +14,159 @@
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Disp_RAO_surge_0deg.csv": "caa74a892b9f2dfaa0cf42cffd948c8beb96c8c0cbac3d4d2a8c3ab2d8cb0d05",
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Disp_RAO_heave_0deg.csv": "48f76e12a399fbb56df561ed69e04dbac3a9c4b1923f4fe5ad890810c236116b",
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Disp_RAO_pitch_0deg.csv": "8a6d23087f205c7f06a79db0f17059e9659db343064c2fa6455e0bddc8703830",
-    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\results\\floater_raos.csv": "4fa1854e7c1eba824a6a33e23af6026e737f7ccaab9160ecd1b785acb85f7ebb",
+    "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\results\\floater_raos.csv": "546409d3fa95825746d237c711c5424b2aaae0b62ebd79bbb51d75afae51db89",
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Load_RAO_surge_0deg.csv": "8f7835af6e2b9dec2942bb2c4a3dd5471ce645ec16941fc34b154d1e26348665",
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Load_RAO_heave_0deg.csv": "07405aefdc118f0061b07b5b89f0a96fb3299263a91764c6353679c5f410d522",
     "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Results\\RAOS\\IEA15MW_VolturnUS_Load_RAO_pitch_0deg.csv": "a428611b3159e63ce0248c5048ba9658bce3dd573bc2154295298a232cb9c1d3"
   },
-  "load_comparison_status": "inventory only; no matching RAFT force RAO or verified load definition/frame/reference point"
+  "load_comparison_status": "inventory only; no matching RAFT force RAO or verified load definition/frame/reference point",
+  "raft_run_provenance": {
+    "rao_sha256": "546409d3fa95825746d237c711c5424b2aaae0b62ebd79bbb51d75afae51db89",
+    "mooring": {
+      "water_depth": 200,
+      "points": [
+        {
+          "name": "line1_anchor",
+          "type": "fixed",
+          "location": [
+            -837,
+            0.0,
+            -200.0
+          ],
+          "anchor_type": "drag_embedment"
+        },
+        {
+          "name": "line2_anchor",
+          "type": "fixed",
+          "location": [
+            418,
+            725,
+            -200.0
+          ],
+          "anchor_type": "drag_embedment"
+        },
+        {
+          "name": "line3_anchor",
+          "type": "fixed",
+          "location": [
+            418,
+            -725,
+            -200.0
+          ],
+          "anchor_type": "drag_embedment"
+        },
+        {
+          "name": "line1_vessel",
+          "type": "vessel",
+          "location": [
+            -58,
+            0.0,
+            -14.0
+          ]
+        },
+        {
+          "name": "line2_vessel",
+          "type": "vessel",
+          "location": [
+            29,
+            50,
+            -14.0
+          ]
+        },
+        {
+          "name": "line3_vessel",
+          "type": "vessel",
+          "location": [
+            29,
+            -50,
+            -14.0
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "name": "line1",
+          "endA": "line1_anchor",
+          "endB": "line1_vessel",
+          "type": "chain",
+          "length": 850
+        },
+        {
+          "name": "line2",
+          "endA": "line2_anchor",
+          "endB": "line2_vessel",
+          "type": "chain",
+          "length": 850
+        },
+        {
+          "name": "line3",
+          "endA": "line3_anchor",
+          "endB": "line3_vessel",
+          "type": "chain",
+          "length": 850
+        }
+      ],
+      "line_types": [
+        {
+          "name": "chain",
+          "diameter": 0.185,
+          "mass_density": 685.0,
+          "stiffness": 3270000000.0,
+          "breaking_load": "1e8",
+          "cost": 100.0,
+          "transverse_added_mass": 1.0,
+          "tangential_added_mass": 1.0,
+          "transverse_drag": 2.0,
+          "tangential_drag": 1.15
+        }
+      ],
+      "anchor_types": [
+        {
+          "name": "drag_embedment",
+          "mass": "1e3",
+          "cost": "1e4",
+          "max_vertical_load": 0.0,
+          "max_lateral_load": "1e5"
+        }
+      ],
+      "moorMod": 2,
+      "water_density": 1025.0
+    },
+    "settings": {
+      "min_freq": 0.01,
+      "max_freq": 0.4,
+      "XiStart": 0,
+      "nIter": 10,
+      "staticsMod": 0,
+      "forcingMod": 0
+    },
+    "cases": {
+      "keys": [
+        "wind_speed",
+        "wind_heading",
+        "turbulence",
+        "turbine_status",
+        "yaw_misalign",
+        "wave_spectrum",
+        "wave_period",
+        "wave_height",
+        "wave_heading",
+        "wave_gamma"
+      ],
+      "data": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          "parked",
+          0.0,
+          "JONSWAP",
+          16.0,
+          7.0,
+          0.0,
+          3.3
+        ]
+      ]
+    }
+  }
 }

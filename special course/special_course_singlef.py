@@ -19,6 +19,8 @@ import raft
 import yaml
 import matplotlib.pyplot as plt
 
+from mooring_settings import align_mooring_coefficients
+
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = Path(__file__).resolve().parent / "results"
@@ -32,7 +34,7 @@ DEFAULT_SPECTRUM_PLOT = RESULTS_DIR / "jonswap_spectrum.png"
 TP = 16.0       # Peak period [s]
 HS = 7.0       # Significant wave height [m]
 GAMMA = 30    # JONSWAP peak enhancement factor [-]
-MIN_FREQ = 0.0001  # Frequency step and lower cutoff [Hz]
+MIN_FREQ = 0.0005  # Frequency step and lower cutoff [Hz]
 MAX_FREQ = 0.15   # Upper frequency cutoff [Hz]
 
 CASE_KEYS = [
@@ -356,17 +358,27 @@ def run(
     gamma: float = GAMMA,
     fowt_index: int = 0,
     display: int = 1,
+    max_freq: float = MAX_FREQ,
+    min_freq: float = MIN_FREQ,
+    align_orcaflex_mooring: bool = False,
+    moor_mod: int = 2,
 ) -> tuple[raft.Model, dict]:
     """Run RAFT and return the model plus the extracted result."""
-    if MIN_FREQ <= 0.0:
+    if min_freq <= 0.0:
         raise ValueError("MIN_FREQ must be positive.")
-    if MAX_FREQ < MIN_FREQ:
+    if max_freq < min_freq:
         raise ValueError("MAX_FREQ must be greater than or equal to MIN_FREQ.")
+    if period <= 0.0 or not min_freq <= 1.0 / period <= max_freq:
+        raise ValueError("Requested peak frequency must be inside the RAFT frequency grid.")
 
     design = load_design(design_path)
+    if align_orcaflex_mooring:
+        align_mooring_coefficients(design, moor_mod=moor_mod)
+    elif "mooring" in design and moor_mod != 2:
+        design["mooring"]["moorMod"] = moor_mod
     design.setdefault("settings", {})
-    design["settings"]["min_freq"] = MIN_FREQ
-    design["settings"]["max_freq"] = MAX_FREQ
+    design["settings"]["min_freq"] = min_freq
+    design["settings"]["max_freq"] = max_freq
     design["cases"] = {
         "keys": CASE_KEYS,
         "data": [
@@ -418,7 +430,25 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--wind-speed", type=float, default=0.0)
     parser.add_argument("--turbulence", type=float, default=0.0)
     parser.add_argument("--gamma", type=float, default=GAMMA)
+    parser.add_argument("--max-freq", type=float, default=MAX_FREQ,
+                        help="Upper frequency cutoff [Hz]; must include 1/Tp.")
+    parser.add_argument(
+        "--min-freq", type=float, default=MIN_FREQ,
+        help="Frequency spacing and lower cutoff [Hz].",
+    )
     parser.add_argument("--fowt-index", type=int, default=0)
+    parser.add_argument(
+        "--align-orcaflex-mooring",
+        action="store_true",
+        help="Match OrcaFlex line added-mass and drag coefficients.",
+    )
+    parser.add_argument(
+        "--moor-mod",
+        type=int,
+        choices=(0, 1, 2),
+        default=2,
+        help="MoorPy mode: 0/1 quasi-static stiffness, 2 dynamic lumped-mass.",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--full-output", type=Path, default=DEFAULT_FULL_OUTPUT)
     parser.add_argument(
@@ -461,6 +491,10 @@ def main() -> None:
         gamma=args.gamma,
         fowt_index=args.fowt_index,
         display=0 if args.quiet else 1,
+        max_freq=args.max_freq,
+        min_freq=args.min_freq,
+        align_orcaflex_mooring=args.align_orcaflex_mooring,
+        moor_mod=args.moor_mod,
     )
     save_csv(result, args.output)
     save_full_frequency_csv(

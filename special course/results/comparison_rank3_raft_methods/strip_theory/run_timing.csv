@@ -1,0 +1,2 @@
+method,yaml_file,status,rank,case_index,probability,hs_m,tp_s,wave_heading_deg,gamma,wind_speed_m_s,turbulence,load_design_s,analyze_unloaded_s,analyze_cases_s,total_s
+strip_theory,C:\Users\Z00565RD\OneDrive - Siemens Energy\Documents\DTU Special Course 2026\RAFT\OrcaFlex_Validation\VolturnUS-S_OrcaFlex_Striptheory.yaml,success,3,423,0.0034677224749528,1.625,12.125,0.0,1.0,10.0,0.0,0.5348549000336789,6.547406999976374,6389.906318499998,6396.988580400008

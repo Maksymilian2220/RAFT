@@ -1,0 +1,70 @@
+{
+  "max_seeds_per_condition": 6,
+  "default_wind_speed_m_s": 0.0,
+  "raft_design": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\designs\\VolturnUS-S_OrcaFlex.yaml",
+  "raft_turbine_status": "parked (current singlef helper)",
+  "raft_max_frequency_hz": null,
+  "raft_frequency_step_hz": null,
+  "raft_moor_mod": 0,
+  "reuse_existing_raft_reference": false,
+  "orcaflex_wave_load_description": "First-order-only export folder supplied for this comparison; heading is user-confirmed Dir0; wind set to 0 m/s; RAFT moorMod 0 quasi-static; per-run OrcaFlex model settings are not embedded in CSV exports.",
+  "raft_mooring_alignment": {
+    "moorMod": 0,
+    "water_density_kg_m3": 1025.0,
+    "transverse_added_mass": 1.0,
+    "tangential_added_mass": 1.0,
+    "transverse_drag": 2.0,
+    "tangential_drag": 1.15,
+    "design_line_diameter_m_preserved": 0.185,
+    "note": "Diameter is read from the selected RAFT design and is not changed by coefficient alignment; OrcaFlex separates structural OD and drag diameter."
+  },
+  "limitations": [
+    "RAFT parked mode does not reproduce OrcaFlex controller/aerodynamic loads or stochastic wind realizations.",
+    "Folder/file labels are not run-specific proof of OrcaFlex conditions.",
+    "Direction mapping and motion reference frames remain unverified."
+  ],
+  "cases": [
+    {
+      "case_id": "JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s_first_order_no_wind",
+      "folder": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\first order only",
+      "settings": {
+        "wave_height_m": 2.375,
+        "wave_period_s": 18.875,
+        "wave_heading_deg": 0.0,
+        "spectrum": "JONSWAP",
+        "gamma": 1.0,
+        "wind_speed_m_s": 0.0,
+        "spectrum_labels": [
+          "JONSWAP"
+        ],
+        "spectrum_label_conflict": false,
+        "settings_source": "folder/file labels; OrcaFlex run-specific settings unverified",
+        "wind_speed_source": "user-specified comparison wind speed"
+      },
+      "seed_count": 1,
+      "seed_limit": 6,
+      "missing_seed_families": {},
+      "raft": {
+        "selected_frequency_hz": 0.053,
+        "wave_amplitude_m": 0.09838838207047491,
+        "frequency_step_hz": 0.0005000000000000004,
+        "max_frequency_hz": 0.159,
+        "response_csv": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\dir0_hs2.375_tp18.875_first_order_wind0_moor0\\raft\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s_first_order_no_wind\\selected_response.csv",
+        "full_response_csv": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\dir0_hs2.375_tp18.875_first_order_wind0_moor0\\raft\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s_first_order_no_wind\\full_frequency_response.csv",
+        "spectrum_plot": "C:\\Users\\Z00565RD\\OneDrive - Siemens Energy\\Documents\\DTU Special Course 2026\\RAFT\\OrcaFlex_Validation\\Comparison\\dir0_hs2.375_tp18.875_first_order_wind0_moor0\\raft\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s_first_order_no_wind\\spectrum.png"
+      },
+      "raft_frequency_step_hz": 0.0005000000000000004,
+      "raft_max_frequency_hz": 0.159,
+      "inputs": [
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\first order only\\Nacelle_Dir0_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "79a44ea9692255700269342a74c4b06bf7994717daed6a21058aaa328058a902"
+        },
+        {
+          "path": "OrcaFlex_Validation\\JONSWAP_gamma1_Dir0_Hs2.375m_Tp18.875s\\first order only\\VolTurnUS_Dir0_Hs2.375m_Tp18.875s_1.csv",
+          "sha256": "e1be4ce7c478d42d582ee078c5796141381132517750dbe27d0642a850f53037"
+        }
+      ]
+    }
+  ]
+}
