@@ -28,3 +28,5 @@ reports
 
 # Emacs
 *~
+
+results/special_course_full/data/*.csv
