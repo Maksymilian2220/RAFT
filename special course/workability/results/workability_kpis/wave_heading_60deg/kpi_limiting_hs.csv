@@ -1,0 +1,107 @@
+location,kpi,threshold,hs_limit_m_tp_4s,hs_limit_m_tp_5s,hs_limit_m_tp_6s,hs_limit_m_tp_7s,hs_limit_m_tp_8s,hs_limit_m_tp_9s,hs_limit_m_tp_10s,hs_limit_m_tp_12s,hs_limit_m_tp_14s,hs_limit_m_tp_16s
+nacelle,nordforsk_rms,Cruise liner,,,,4.54,4.98,6.58,6.89,6.87,5.99,5.39
+nacelle,nordforsk_rms,Transit passenger,,,,,,,,,,
+nacelle,nordforsk_rms,Intellectual work,,,,,,,,,,
+nacelle,nordforsk_rms,Heavy manual work,,,,,,,,,,
+nacelle,nordforsk_rms,Light manual work,,,,,,,,,,
+nacelle,nordforsk_max,Cruise liner,,2.07,1.7,1.45,1.45,1.55,1.69,1.71,1.27,1.07
+nacelle,nordforsk_max,Transit passenger,,,2.28,1.93,1.93,2.06,2.25,2.53,2.56,2.3
+nacelle,nordforsk_max,Intellectual work,,,2.88,2.29,2.42,2.58,2.81,3.17,3.2,2.89
+nacelle,nordforsk_max,Heavy manual work,,,,2.95,3.23,3.71,3.94,4.44,4.48,4.07
+nacelle,nordforsk_max,Light manual work,,,,3.95,4.41,5.67,6.96,6.54,6.4,5.87
+nacelle,iso2631_comfort_rms,Perception,,1.68,1.83,1.81,1.97,2.22,2.54,3.33,4.26,5.26
+nacelle,iso2631_comfort_rms,A little uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_rms,Fairly uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_rms,Uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_rms,Very uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_rms,Extremely uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_max,Perception,0.45,0.46,0.45,0.46,0.51,0.57,0.65,0.86,1.1,1.36
+nacelle,iso2631_comfort_max,A little uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_max,Fairly uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_max,Uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_max,Very uncomfortable,,,,,,,,,,
+nacelle,iso2631_comfort_max,Extremely uncomfortable,,,,,,,,,,
+nacelle,iso6897_rms,"Perception, lower threshold",0.35,0.35,0.27,0.24,0.25,0.25,0.28,0.35,0.45,0.48
+nacelle,iso6897_rms,"Perception, average",,1.21,1.05,0.95,0.99,1.01,1.11,1.41,1.82,1.92
+nacelle,iso6897_rms,General-purpose buildings,,1.69,1.65,1.56,1.63,1.67,1.83,2.33,3.0,3.11
+nacelle,iso6897_rms,Offshore fixed structures,,,,,,,,,,
+nacelle,iso6897_max,"Perception, lower threshold",0.09,0.09,0.07,0.06,0.06,0.07,0.07,0.09,0.12,0.13
+nacelle,iso6897_max,"Perception, average",0.34,0.36,0.27,0.25,0.26,0.27,0.29,0.37,0.48,0.53
+nacelle,iso6897_max,General-purpose buildings,0.58,0.6,0.46,0.41,0.43,0.44,0.48,0.61,0.79,0.86
+nacelle,iso6897_max,Offshore fixed structures,,2.43,2.43,2.24,2.55,2.64,2.89,3.68,4.75,5.17
+nacelle,iso20283_rms,Cabins,,,,,,,,,,
+nacelle,iso20283_rms,Offices,,,,,,,,,,
+nacelle,iso20283_rms,"Bridge, control room",,,,,,,,,,
+nacelle,iso20283_rms,Workspaces,,,,,,,,,,
+nacelle,iso20283_max,Cabins,,,,,,,,,,
+nacelle,iso20283_max,Offices,,,,,,,,,,
+nacelle,iso20283_max,"Bridge, control room",,,,,,,,,,
+nacelle,iso20283_max,Workspaces,,,,,,,,,,
+nacelle,abs_comf_rms,COMF+,,,,,,,,,,
+nacelle,abs_comf_rms,COMF,,,,,,,,,,
+nacelle,abs_comf_max,COMF+,,,,,,,,,,
+nacelle,abs_comf_max,COMF,,,,,,,,,,
+nacelle,iso2631_sickness,10 % vomiting,,,,,,,,,,
+nacelle,iso2631_sickness,15 % vomiting,,,,,,,,,,
+nacelle,iso2631_health_evdv,Potential risk,,,,,,,,,,
+nacelle,iso2631_health_evdv,Likely risk,,,,,,,,,,
+nacelle,iso2631_health_rms,Potential risk,,,,,,,,,,
+nacelle,iso2631_health_rms,Likely risk,,,,,,,,,,
+nacelle,mii,Possible,,,,,,,,,,
+nacelle,mii,Probable,,,,,,,,,,
+nacelle,mii,Serious,,,,,,,,,,
+nacelle,mii,Severe,,,,,,,,,,
+nacelle,mii,Extreme,,,,,,,,,,
+platform,nordforsk_rms,Cruise liner,,,,,,7.39,6.89,6.87,5.99,5.39
+platform,nordforsk_rms,Transit passenger,,,,,,,,,,
+platform,nordforsk_rms,Intellectual work,,,,,,,,,,
+platform,nordforsk_rms,Heavy manual work,,,,,,,,,,
+platform,nordforsk_rms,Light manual work,,,,,,,,,,
+platform,nordforsk_max,Cruise liner,,,2.8,2.27,2.28,2.22,2.04,1.71,1.27,1.07
+platform,nordforsk_max,Transit passenger,,,,2.83,2.98,3.01,3.0,3.03,3.12,3.26
+platform,nordforsk_max,Intellectual work,,,,3.39,3.65,3.8,3.76,3.79,3.9,4.09
+platform,nordforsk_max,Heavy manual work,,,,4.6,4.98,5.42,5.34,5.3,5.46,5.74
+platform,nordforsk_max,Light manual work,,,,,,7.8,7.77,7.55,7.81,
+platform,iso2631_comfort_rms,Perception,,,2.99,2.78,3.19,3.58,3.88,4.85,6.0,7.31
+platform,iso2631_comfort_rms,A little uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_rms,Fairly uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_rms,Uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_rms,Very uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_rms,Extremely uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_max,Perception,0.64,0.71,0.71,0.74,0.81,0.89,1.0,1.26,1.56,1.89
+platform,iso2631_comfort_max,A little uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_max,Fairly uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_max,Uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_max,Very uncomfortable,,,,,,,,,,
+platform,iso2631_comfort_max,Extremely uncomfortable,,,,,,,,,,
+platform,iso6897_rms,"Perception, lower threshold",0.47,0.65,0.43,0.38,0.41,0.42,0.46,0.58,0.56,0.61
+platform,iso6897_rms,"Perception, average",,1.83,1.58,1.51,1.63,1.71,1.86,2.29,2.21,2.42
+platform,iso6897_rms,General-purpose buildings,,,2.45,2.3,2.64,2.81,3.06,3.75,3.62,3.95
+platform,iso6897_rms,Offshore fixed structures,,,,,,,,,,
+platform,iso6897_max,"Perception, lower threshold",0.12,0.16,0.11,0.1,0.11,0.11,0.12,0.15,0.15,0.17
+platform,iso6897_max,"Perception, average",0.46,0.64,0.44,0.4,0.42,0.45,0.49,0.61,0.6,0.66
+platform,iso6897_max,General-purpose buildings,0.79,1.05,0.73,0.66,0.7,0.74,0.81,1.0,0.98,1.07
+platform,iso6897_max,Offshore fixed structures,,,,3.11,3.61,4.35,5.09,6.0,5.91,6.46
+platform,iso20283_rms,Cabins,,,,,,,,,,
+platform,iso20283_rms,Offices,,,,,,,,,,
+platform,iso20283_rms,"Bridge, control room",,,,,,,,,,
+platform,iso20283_rms,Workspaces,,,,,,,,,,
+platform,iso20283_max,Cabins,,,,,,,,,,
+platform,iso20283_max,Offices,,,,,,,,,,
+platform,iso20283_max,"Bridge, control room",,,,,,,,,,
+platform,iso20283_max,Workspaces,,,,,,,,,,
+platform,abs_comf_rms,COMF+,,,,,,,,,,
+platform,abs_comf_rms,COMF,,,,,,,,,,
+platform,abs_comf_max,COMF+,,,,,,,,,,
+platform,abs_comf_max,COMF,,,,,,,,,,
+platform,iso2631_sickness,10 % vomiting,,,,,,,,,,
+platform,iso2631_sickness,15 % vomiting,,,,,,,,,,
+platform,iso2631_health_evdv,Potential risk,,,,,,,,,,
+platform,iso2631_health_evdv,Likely risk,,,,,,,,,,
+platform,iso2631_health_rms,Potential risk,,,,,,,,,,
+platform,iso2631_health_rms,Likely risk,,,,,,,,,,
+platform,mii,Possible,,,,,,,,,,
+platform,mii,Probable,,,,,,,,,,
+platform,mii,Serious,,,,,,,,,,
+platform,mii,Severe,,,,,,,,,,
+platform,mii,Extreme,,,,,,,,,,

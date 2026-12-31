@@ -1,0 +1,28 @@
+{
+  "time_csv": "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/OrcaFlex_Results/time_response.csv",
+  "rao_csv": "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/OrcaFlex_Results/RAO_response.csv",
+  "output": "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/results/orcaflex_comparison",
+  "design": "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/designs/VolturnUS-S.yaml",
+  "wave_height": 0.125,
+  "period": 9.875,
+  "wind_speed_10m": 3.93,
+  "shear_exponent": 0.12,
+  "wave_heading": 0,
+  "wind_heading": 0,
+  "welch_seconds": 200,
+  "orcaflex_only": true,
+  "sample_count": 6001,
+  "dt_s": 0.10000000000002274,
+  "duration_s": 600.0,
+  "start_s": 0.0,
+  "end_s": 600.0,
+  "frequency_Hz": 0.10126582278481013,
+  "turbine_status": "parked",
+  "turbulence": 0,
+  "wave_amplitude_m": 0.0625,
+  "input_sha256": {
+    "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/OrcaFlex_Results/time_response.csv": "543640fe62a0626638eb1ca483122286ea5e7432078adf89fcb8697467887940",
+    "/Users/maksiu/Desktop/DTU/Special course FOWT/RAFT/OrcaFlex_Results/RAO_response.csv": "e140ce65f4a14e012704a63b8ad2125130bea759c46a26e85b7dce1ab4300035"
+  },
+  "raft_status": "not requested"
+}

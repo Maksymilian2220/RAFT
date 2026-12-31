@@ -1,0 +1,29 @@
+location,kpi,reference_threshold,max_ratio_to_limit,worst_hs_m,worst_tp_s,ratio_p50,ratio_p90,ratio_p99,workability_factor_loss_h_default,loss_h_study1,loss_h_study2,accel_variance_inside_kpi_range_pct
+nacelle,nordforsk_rms,Transit passenger,0.5499,1.875,21.125,0.0695,0.1995,0.2756,0.0,0.0,0.0,100.0
+nacelle,nordforsk_max,Transit passenger,1.9323,1.875,21.125,0.2674,0.7557,1.063,230.3,447.6,30.8,100.0
+nacelle,iso2631_comfort_rms,A little uncomfortable,0.0813,2.375,5.375,0.0115,0.0351,0.0588,1.5,2.5,0.0,0.0
+nacelle,iso2631_comfort_max,A little uncomfortable,0.3182,2.375,5.375,0.0445,0.1361,0.2297,125.3,202.6,0.0,0.0
+nacelle,iso6897_rms,General-purpose buildings,2.0529,2.375,5.375,0.285,0.8043,1.2583,71.3,810.6,12.6,89.6
+nacelle,iso6897_max,General-purpose buildings,8.0444,2.375,5.375,1.0819,3.0911,4.8586,1221.4,4436.7,968.2,89.6
+nacelle,iso20283_rms,Workspaces,0.0236,2.375,5.375,0.0032,0.0099,0.0166,,,,0.0
+nacelle,iso20283_max,Workspaces,0.0924,2.375,5.375,0.0125,0.0385,0.0647,,,,0.0
+nacelle,abs_comf_rms,COMF,0.0935,2.375,5.375,0.0137,0.0411,0.0677,,,,0.0
+nacelle,abs_comf_max,COMF,0.366,2.375,5.375,0.0533,0.1592,0.2646,,,,0.0
+nacelle,iso2631_sickness,10 % vomiting,0.2367,2.375,10.375,0.0604,0.1632,0.2305,,,,69.1
+nacelle,iso2631_health_evdv,Potential risk,0.0769,2.375,5.375,0.0108,0.033,0.0556,,,,0.0
+nacelle,iso2631_health_rms,Potential risk,0.0828,2.375,5.375,0.0116,0.0355,0.0599,,,,0.0
+nacelle,mii,Possible,0.0,1.875,21.125,0.0,0.0,0.0,,,,100.0
+platform,nordforsk_rms,Transit passenger,0.4516,1.875,21.125,0.0497,0.1447,0.186,0.0,0.0,0.0,100.0
+platform,nordforsk_max,Transit passenger,1.5742,1.875,21.125,0.1844,0.5471,0.694,47.6,125.0,0.8,100.0
+platform,iso2631_comfort_rms,A little uncomfortable,0.0646,2.375,5.375,0.008,0.0245,0.0424,0.0,0.1,0.0,0.0
+platform,iso2631_comfort_max,A little uncomfortable,0.253,2.375,5.375,0.0311,0.0964,0.1659,63.5,102.7,0.0,0.0
+platform,iso6897_rms,General-purpose buildings,1.6378,2.375,5.375,0.213,0.5895,0.9273,21.5,282.8,0.6,89.1
+platform,iso6897_max,General-purpose buildings,6.4181,2.375,5.375,0.8032,2.2292,3.6338,751.0,3588.2,527.4,89.1
+platform,iso20283_rms,Workspaces,0.0213,2.375,5.375,0.0026,0.008,0.014,,,,0.0
+platform,iso20283_max,Workspaces,0.0836,2.375,5.375,0.01,0.0316,0.0548,,,,0.0
+platform,abs_comf_rms,COMF,0.0744,2.375,5.375,0.01,0.0297,0.0489,,,,0.0
+platform,abs_comf_max,COMF,0.2914,2.375,5.375,0.0389,0.1159,0.1918,,,,0.0
+platform,iso2631_sickness,10 % vomiting,0.2367,2.375,10.375,0.0604,0.1632,0.2305,,,,55.4
+platform,iso2631_health_evdv,Potential risk,0.0611,2.375,5.375,0.0074,0.0231,0.0401,,,,0.0
+platform,iso2631_health_rms,Potential risk,0.0658,2.375,5.375,0.008,0.0249,0.0431,,,,0.0
+platform,mii,Possible,0.0,1.875,21.125,0.0,0.0,0.0,,,,100.0

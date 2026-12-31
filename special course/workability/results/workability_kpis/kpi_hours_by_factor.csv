@@ -1,0 +1,107 @@
+location,kpi,threshold,nonworkable_h_per_year_factor_2,nonworkable_h_per_year_factor_1.5,nonworkable_h_per_year_factor_1,nonworkable_h_per_year_factor_0.75,nonworkable_h_per_year_factor_0.5,nonworkable_h_per_year_factor_0.25
+nacelle,nordforsk_rms,Cruise liner,0.0,0.0,0.0,0.5,72.3,1631.4
+nacelle,nordforsk_rms,Transit passenger,0.0,0.0,0.0,0.0,0.7,313.4
+nacelle,nordforsk_rms,Intellectual work,0.0,0.0,0.0,0.0,0.1,58.8
+nacelle,nordforsk_rms,Heavy manual work,0.0,0.0,0.0,0.0,0.0,1.2
+nacelle,nordforsk_rms,Light manual work,0.0,0.0,0.0,0.0,0.0,0.1
+nacelle,nordforsk_max,Cruise liner,23.2,320.2,1512.2,2351.7,3488.7,4860.3
+nacelle,nordforsk_max,Transit passenger,0.5,1.3,262.4,969.1,2270.9,4240.4
+nacelle,nordforsk_max,Intellectual work,0.0,0.6,31.7,375.2,1540.6,3640.8
+nacelle,nordforsk_max,Heavy manual work,0.0,0.0,0.8,3.1,575.0,2642.4
+nacelle,nordforsk_max,Light manual work,0.0,0.0,0.0,0.6,31.7,1540.6
+nacelle,iso2631_comfort_rms,Perception,0.0,0.0,333.4,803.8,1724.7,3844.8
+nacelle,iso2631_comfort_rms,A little uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_rms,Fairly uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_rms,Uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_rms,Very uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_rms,Extremely uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_max,Perception,1648.6,2530.8,3752.5,4402.7,5268.2,5890.6
+nacelle,iso2631_comfort_max,A little uncomfortable,0.0,0.0,0.0,0.0,0.0,10.2
+nacelle,iso2631_comfort_max,Fairly uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_max,Uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_max,Very uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_comfort_max,Extremely uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso6897_rms,"Perception, lower threshold",4107.0,4480.0,5534.9,5701.8,5744.5,7448.8
+nacelle,iso6897_rms,"Perception, average",269.0,783.9,1971.2,2973.3,4107.0,5534.9
+nacelle,iso6897_rms,General-purpose buildings,0.0,56.8,566.4,1262.8,2653.1,4403.3
+nacelle,iso6897_rms,Offshore fixed structures,0.0,0.0,0.0,0.0,0.0,56.8
+nacelle,iso6897_max,"Perception, lower threshold",5722.3,6926.5,7406.6,7475.3,7475.3,7475.3
+nacelle,iso6897_max,"Perception, average",4001.7,4436.7,5452.5,5670.1,5722.3,7406.6
+nacelle,iso6897_max,General-purpose buildings,2420.3,3241.8,4345.9,5075.6,5629.5,6610.7
+nacelle,iso6897_max,Offshore fixed structures,0.0,0.0,56.8,317.8,1120.1,3241.8
+nacelle,iso20283_rms,Cabins,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_rms,Offices,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_rms,"Bridge, control room",0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_rms,Workspaces,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_max,Cabins,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_max,Offices,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_max,"Bridge, control room",0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso20283_max,Workspaces,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,abs_comf_rms,COMF+,0.0,0.0,0.0,0.0,0.0,37.4
+nacelle,abs_comf_rms,COMF,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,abs_comf_max,COMF+,0.0,0.0,0.0,0.0,0.0,192.0
+nacelle,abs_comf_max,COMF,0.0,0.0,0.0,0.0,0.0,154.5
+nacelle,iso2631_sickness,10 % vomiting,0.0,0.0,0.0,0.0,0.0,37.4
+nacelle,iso2631_sickness,15 % vomiting,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_health_evdv,Potential risk,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_health_evdv,Likely risk,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_health_rms,Potential risk,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,iso2631_health_rms,Likely risk,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,mii,Possible,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,mii,Probable,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,mii,Serious,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,mii,Severe,0.0,0.0,0.0,0.0,0.0,0.0
+nacelle,mii,Extreme,0.0,0.0,0.0,0.0,0.0,0.0
+platform,nordforsk_rms,Cruise liner,0.0,0.0,0.0,0.0,71.3,1280.1
+platform,nordforsk_rms,Transit passenger,0.0,0.0,0.0,0.0,0.3,4.2
+platform,nordforsk_rms,Intellectual work,0.0,0.0,0.0,0.0,0.0,2.0
+platform,nordforsk_rms,Heavy manual work,0.0,0.0,0.0,0.0,0.0,0.8
+platform,nordforsk_rms,Light manual work,0.0,0.0,0.0,0.0,0.0,0.0
+platform,nordforsk_max,Cruise liner,22.8,219.0,1042.8,1950.0,3053.5,4701.0
+platform,nordforsk_max,Transit passenger,0.0,0.6,2.8,295.4,1509.0,3603.0
+platform,nordforsk_max,Intellectual work,0.0,0.3,1.0,4.2,885.6,2747.1
+platform,nordforsk_max,Heavy manual work,0.0,0.0,0.4,1.0,5.8,1982.1
+platform,nordforsk_max,Light manual work,0.0,0.0,0.0,0.3,1.0,885.6
+platform,iso2631_comfort_rms,Perception,0.0,0.0,0.0,184.0,895.4,2889.9
+platform,iso2631_comfort_rms,A little uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_rms,Fairly uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_rms,Uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_rms,Very uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_rms,Extremely uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_max,Perception,837.1,1554.7,2772.9,3641.3,4581.9,5678.1
+platform,iso2631_comfort_max,A little uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_max,Fairly uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_max,Uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_max,Very uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_comfort_max,Extremely uncomfortable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso6897_rms,"Perception, lower threshold",3039.2,3899.9,4679.4,5378.0,5720.7,7005.7
+platform,iso6897_rms,"Perception, average",26.8,175.4,832.6,1637.6,3035.2,4691.0
+platform,iso6897_rms,General-purpose buildings,0.0,0.0,95.7,390.3,1407.9,3448.8
+platform,iso6897_rms,Offshore fixed structures,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso6897_max,"Perception, lower threshold",5719.9,5722.3,6845.8,7464.7,7475.3,7475.3
+platform,iso6897_max,"Perception, average",2811.6,3607.3,4649.1,5276.0,5720.0,6845.8
+platform,iso6897_max,General-purpose buildings,1190.9,2136.0,3380.9,4173.9,5127.4,5722.3
+platform,iso6897_max,Offshore fixed structures,0.0,0.0,0.0,43.7,360.1,2136.0
+platform,iso20283_rms,Cabins,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_rms,Offices,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_rms,"Bridge, control room",0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_rms,Workspaces,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_max,Cabins,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_max,Offices,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_max,"Bridge, control room",0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso20283_max,Workspaces,0.0,0.0,0.0,0.0,0.0,0.0
+platform,abs_comf_rms,COMF+,0.0,0.0,0.0,0.0,0.0,37.4
+platform,abs_comf_rms,COMF,0.0,0.0,0.0,0.0,0.0,0.0
+platform,abs_comf_max,COMF+,0.0,0.0,0.0,0.0,0.0,37.4
+platform,abs_comf_max,COMF,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_sickness,10 % vomiting,0.0,0.0,0.0,0.0,0.0,37.4
+platform,iso2631_sickness,15 % vomiting,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_health_evdv,Potential risk,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_health_evdv,Likely risk,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_health_rms,Potential risk,0.0,0.0,0.0,0.0,0.0,0.0
+platform,iso2631_health_rms,Likely risk,0.0,0.0,0.0,0.0,0.0,0.0
+platform,mii,Possible,0.0,0.0,0.0,0.0,0.0,0.0
+platform,mii,Probable,0.0,0.0,0.0,0.0,0.0,0.0
+platform,mii,Serious,0.0,0.0,0.0,0.0,0.0,0.0
+platform,mii,Severe,0.0,0.0,0.0,0.0,0.0,0.0
+platform,mii,Extreme,0.0,0.0,0.0,0.0,0.0,0.0

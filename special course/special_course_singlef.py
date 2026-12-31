@@ -34,7 +34,11 @@ DEFAULT_SPECTRUM_PLOT = RESULTS_DIR / "jonswap_spectrum.png"
 TP = 16.0       # Peak period [s]
 HS = 7.0       # Significant wave height [m]
 GAMMA = 30    # JONSWAP peak enhancement factor [-]
+<<<<<<< HEAD
 MIN_FREQ = 0.0005  # Frequency step and lower cutoff [Hz]
+=======
+MIN_FREQ = 0.0001  # Frequency step and lower cutoff [Hz]
+>>>>>>> f0884cc089c3f24a6beb6d33a4a4c5b03d624a5a
 MAX_FREQ = 0.15   # Upper frequency cutoff [Hz]
 
 CASE_KEYS = [

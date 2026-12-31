@@ -1,0 +1,11 @@
+group,rank,case,hs_m,tp_s,hours_per_year,governing_limit,ratio Nordforsk transit passenger,ratio ISO 6897 general buildings,ratio ISO 6897 offshore fixed,ratio ISO 2631 a little uncomfortable,ratio ISO 20283-5 workspaces,ratio ABS comfort (COMF),ratio Motion sickness 10 % (8 h),"ratio ISO 2631 health, eVDV (8 h)"
+most_common,1,25,0.125,9.875,112.02,ISO 6897 general buildings,0.0544,0.2544,0.0424,0.009,0.0034,0.0107,0.0134,0.0022
+most_common,2,22,0.125,9.125,99.83,ISO 6897 general buildings,0.058,0.272,0.0453,0.01,0.0038,0.0118,0.0132,0.0024
+most_common,3,26,0.125,10.125,99.58,ISO 6897 general buildings,0.0533,0.2477,0.0413,0.0087,0.0033,0.0104,0.0133,0.0021
+most_common,4,23,0.125,9.375,87.54,ISO 6897 general buildings,0.0568,0.2666,0.0444,0.0097,0.0036,0.0115,0.0133,0.0023
+most_common,5,19,0.125,8.375,85.99,ISO 6897 general buildings,0.0614,0.2818,0.047,0.011,0.0042,0.013,0.0126,0.0027
+most_critical,1,581,2.375,6.625,10.24,ISO 6897 general buildings,1.2435,6.7753,1.1292,0.2503,0.0949,0.2929,0.1883,0.0606
+most_critical,2,580,2.375,6.375,16.54,ISO 6897 general buildings,1.1768,6.6539,1.109,0.2474,0.0939,0.2905,0.1841,0.0598
+most_critical,3,582,2.375,6.875,16.89,ISO 6897 general buildings,1.2691,6.4772,1.0795,0.2477,0.0939,0.2897,0.195,0.06
+most_critical,4,579,2.375,6.125,2.7,ISO 6897 general buildings,1.0708,6.0463,1.0077,0.239,0.0909,0.2823,0.1818,0.0576
+most_critical,5,583,2.375,7.125,10.39,ISO 6897 general buildings,1.2633,6.0138,1.0023,0.2417,0.0916,0.283,0.2032,0.0585

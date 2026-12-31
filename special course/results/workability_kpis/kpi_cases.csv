@@ -1,0 +1,5 @@
+kpi_case,nonworkable_motion_h,pct_of_represented_hours,excluded_by_preprocessing_h,motion_plus_excluded_h
+"A published limits, rms",0.0,0.0,1284.7,1284.7
+"B published limits, 10-min maximum",2.4,0.03,1284.7,1287.1
+"C as B, limits x 0.75",304.4,4.07,1284.7,1589.1
+D ISO 6897 general buildings,567.9,7.6,1284.7,1852.5
