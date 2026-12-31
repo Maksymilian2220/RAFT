@@ -46,8 +46,8 @@ DESIGN_FILES = {
 }
 
 OUTPUT_DIR = SCRIPT_DIR / "results" / "comparison_wave_hydrodynamics"
-MIN_FREQ = 0.001
-MAX_FREQ = 0.30
+MIN_FREQ = 0.005
+MAX_FREQ = 0.40
 
 DOFS = ("surge", "sway", "heave", "roll", "pitch", "yaw")
 CASE_KEYS = [

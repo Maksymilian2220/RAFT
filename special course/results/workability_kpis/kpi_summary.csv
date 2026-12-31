@@ -1,0 +1,21 @@
+location,kpi,reference_threshold,max_ratio_to_limit,worst_hs_m,worst_tp_s,ratio_p50,ratio_p90,ratio_p99,workability_factor_loss_h_default,loss_h_study1,loss_h_study2,accel_variance_inside_kpi_range_pct
+nacelle,nordforsk_rms,Transit passenger,0.6825,1.875,21.125,0.079,0.2156,0.3074,0.0,0.0,0.0,100.0
+nacelle,nordforsk_mpm,Transit passenger,1.741,1.875,21.125,0.2359,0.6334,0.9284,87.4,186.0,1.4,100.0
+nacelle,iso2631_comfort,A little uncomfortable,0.0647,2.375,6.625,0.0124,0.037,0.0574,1.5,2.5,0.0,0.0
+nacelle,iso2631_health_evdv,Potential risk,0.061,2.375,6.625,0.0116,0.0349,0.0541,,,,0.0
+nacelle,iso2631_health_rms,Potential risk,0.0657,2.375,6.625,0.0125,0.0375,0.0582,,,,0.0
+nacelle,iso2631_sickness,10 % vomiting,0.2539,2.375,9.875,0.0665,0.1889,0.2469,,,,72.1
+nacelle,iso6897,General-purpose buildings,1.7684,2.375,6.625,0.3522,0.9284,1.4723,112.3,1159.8,29.4,87.7
+nacelle,iso20283,Workspaces,0.0245,2.375,6.625,0.0046,0.0139,0.0218,,,,0.0
+nacelle,abs_comf,COMF,0.076,2.375,5.375,0.0148,0.0436,0.0674,,,,0.0
+nacelle,mii,Possible,0.0001,1.875,21.125,0.0,0.0,0.0,,,,100.0
+platform,nordforsk_rms,Transit passenger,0.5774,1.875,21.125,0.0578,0.1717,0.2196,0.0,0.0,0.0,100.0
+platform,nordforsk_mpm,Transit passenger,1.4567,1.875,21.125,0.172,0.5036,0.6528,20.7,54.1,0.6,100.0
+platform,iso2631_comfort,A little uncomfortable,0.0444,2.375,6.625,0.009,0.0251,0.0392,0.0,0.0,0.0,0.0
+platform,iso2631_health_evdv,Potential risk,0.0416,2.375,6.625,0.0083,0.0234,0.0368,,,,0.0
+platform,iso2631_health_rms,Potential risk,0.0448,2.375,6.625,0.0089,0.0252,0.0396,,,,0.0
+platform,iso2631_sickness,10 % vomiting,0.2539,2.375,9.875,0.0665,0.1889,0.2469,,,,63.8
+platform,iso6897,General-purpose buildings,1.2554,2.375,6.625,0.2377,0.6365,1.0554,29.6,367.6,2.7,87.2
+platform,iso20283,Workspaces,0.0166,2.375,6.625,0.0032,0.0095,0.0148,,,,0.0
+platform,abs_comf,COMF,0.0532,2.375,6.625,0.0113,0.0306,0.0475,,,,0.0
+platform,mii,Possible,0.0,1.875,21.125,0.0,0.0,0.0,,,,100.0

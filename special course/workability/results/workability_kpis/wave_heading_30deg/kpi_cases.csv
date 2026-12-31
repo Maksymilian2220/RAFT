@@ -1,0 +1,10 @@
+kpi_case,nonworkable_motion_h,pct_of_represented_hours,excluded_by_preprocessing_h,motion_plus_excluded_h
+"Nordforsk, rms",0.0,0.0,1284.7,1284.7
+"Nordforsk, 3-h max",104.0,1.39,1284.7,1388.6
+"ISO 2631 comfort, 3-h max",0.0,0.0,1284.7,1284.7
+"ISO 6897 general buildings, rms",349.3,4.67,1284.7,1633.9
+"ISO 6897 general buildings, 3-h max",3978.9,53.23,1284.7,5263.6
+"ISO 6897 offshore fixed, 3-h max",2.3,0.03,1284.7,1287.0
+"ISO 20283-5 workspaces, 3-h max",0.0,0.0,1284.7,1284.7
+"ABS comfort, 3-h max",0.0,0.0,1284.7,1284.7
+"Motion sickness, 8 h exposure",0.0,0.0,1284.7,1284.7
