@@ -18,17 +18,17 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
 
 # ----- Edit these lines only -----
-INPUT_YAML = "OrcaFlex_Validation/VolturnUS-S_OrcaFlex_Striptheory.yaml"
+# INPUT_YAML = "OrcaFlex_Validation/VolturnUS-S_OrcaFlex_Striptheory.yaml"
 # INPUT_YAML = "OrcaFlex_Validation/VolturnUS-S_OrcaFlex_PotentialTheory.yaml"
-# INPUT_YAML = "OrcaFlex_Validation/VolturnUS-S_OrcaFlex_PotentialStrip_combined.yaml"
+INPUT_YAML = "OrcaFlex_Validation/VolturnUS-S_OrcaFlex_PotentialStrip_combined.yaml"
 CASE_RANK = 3
 WAVE_HEADING = 0.0
 GAMMA = 1.0
 WIND_SPEED = 0.0
 TURBULENCE = 0.0
-USE_MOORING = True
+USE_MOORING = False  # Controls whether mooring loads and restoring forces are enabled in the RAFT model
 OUTPUT_CSV = SCRIPT_DIR / "raft_results.csv"
-SAVE_SUFFIX = "Striptheory"
+SAVE_SUFFIX = "PotentialStrip_combined"
 PLOT_ENABLE = True
 PLOT_DIR = SCRIPT_DIR / "plots"
 
